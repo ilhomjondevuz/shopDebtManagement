@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     'apps.debt',
     'apps.debtor',
     'apps.payment',
+    'apps.shopping',
 ]
 
 MIDDLEWARE = [
@@ -68,6 +69,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'apps.shopping.custom_context_processor.shoppingContextProcessor',
             ],
         },
     },
