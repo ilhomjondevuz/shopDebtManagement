@@ -307,14 +307,35 @@
 
         <div class="user-profile">
 
-            <div class="user-avatar">
-                <i class="bi bi-person"></i>
-            </div>
+            {% if request.user.is_authenticated %}
 
-            <div>
-                <p class="user-name">Administrator</p>
-                <span class="user-role">Do‘kon boshqaruvchisi</span>
-            </div>
+                <div class="user-avatar">
+                    <i class="bi bi-person"></i>
+                </div>
+
+                <div>
+                    <p class="user-name">{{ request.user.username }}</p>
+                    <span class="user-role">Tizim foydalanuvchisi</span>
+                </div>
+
+                <a href="" class="btn btn-outline-danger btn-sm ms-2">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Chiqish
+                </a>
+
+            {% else %}
+
+                <a href="" class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-box-arrow-in-right"></i>
+                    Kirish
+                </a>
+
+                <a href="" class="btn btn-primary btn-sm">
+                    <i class="bi bi-person-plus"></i>
+                    Ro‘yxatdan o‘tish
+                </a>
+
+            {% endif %}
 
         </div>
 
