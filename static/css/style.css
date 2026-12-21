@@ -1,0 +1,49 @@
+/* Toast Notifications */
+
+.custom-toast {
+    min-width: 320px;
+    max-width: 400px;
+    border-radius: 12px;
+    overflow: hidden;
+    animation: toastSlide .3s ease;
+}
+
+.custom-toast .toast-icon {
+    font-size: 25px;
+}
+
+.toast-success {
+    background: #f0fdf4;
+    color: #166534;
+    border-left: 4px solid #22c55e !important;
+}
+
+.toast-error {
+    background: #fef2f2;
+    color: #991b1b;
+    border-left: 4px solid #ef4444 !important;
+}
+
+.toast-warning {
+    background: #fffbeb;
+    color: #92400e;
+    border-left: 4px solid #f59e0b !important;
+}
+
+.toast-info {
+    background: #eff6ff;
+    color: #1e40af;
+    border-left: 4px solid #3b82f6 !important;
+}
+
+@keyframes toastSlide {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}

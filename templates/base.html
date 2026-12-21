@@ -222,6 +222,7 @@
         }
     </style>
 
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
     {% block extra_css %}{% endblock extra_css %}
 </head>
 
@@ -318,14 +319,14 @@
                     <span class="user-role">Tizim foydalanuvchisi</span>
                 </div>
 
-                <a href="" class="btn btn-outline-danger btn-sm ms-2">
+                <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm ms-2">
                     <i class="bi bi-box-arrow-right"></i>
                     Chiqish
                 </a>
 
             {% else %}
 
-                <a href="" class="btn btn-outline-primary btn-sm">
+                <a href="{% url 'login' %}" class="btn btn-outline-primary btn-sm">
                     <i class="bi bi-box-arrow-in-right"></i>
                     Kirish
                 </a>
@@ -343,6 +344,56 @@
 
 
     <!-- Page Content -->
+    <!-- Django Messages -->
+    <div class="toast-container position-fixed top-0 end-0 p-3"
+         style="z-index: 1100; margin-top: 75px;">
+
+        {% for message in messages %}
+            <div class="toast custom-toast border-0 shadow-lg mb-2
+                {% if message.tags == 'success' %}toast-success
+                {% elif message.tags == 'error' %}toast-error
+                {% elif message.tags == 'warning' %}toast-warning
+                {% else %}toast-info{% endif %}"
+                 role="alert"
+                 aria-live="assertive"
+                 aria-atomic="true">
+
+                <div class="d-flex align-items-center p-3">
+
+                    <div class="toast-icon me-3">
+                        {% if message.tags == 'success' %}
+                            <i class="bi bi-check-circle-fill"></i>
+                        {% elif message.tags == 'error' %}
+                            <i class="bi bi-x-circle-fill"></i>
+                        {% elif message.tags == 'warning' %}
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                        {% else %}
+                            <i class="bi bi-info-circle-fill"></i>
+                        {% endif %}
+                    </div>
+
+                    <div class="toast-body p-0">
+                        <strong class="d-block mb-1">
+                            {% if message.tags == 'success' %}Muvaffaqiyat!
+                            {% elif message.tags == 'error' %}Xatolik!
+                            {% elif message.tags == 'warning' %}Diqqat!
+                            {% else %}Ma'lumot{% endif %}
+                        </strong>
+
+                        {{ message }}
+                    </div>
+
+                    <button type="button"
+                            class="btn-close ms-3"
+                            data-bs-dismiss="toast"
+                            aria-label="Close">
+                    </button>
+
+                </div>
+            </div>
+        {% endfor %}
+
+    </div>
     <main class="content">
 
         {% block content %}
@@ -355,6 +406,21 @@
 
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const toastElements = document.querySelectorAll('.toast');
+
+        toastElements.forEach(function (element) {
+            const toast = new bootstrap.Toast(element, {
+                animation: true,
+                autohide: true,
+                delay: 4000
+            });
+
+            toast.show();
+        });
+    });
+</script>
 
 {% block extra_js %}{% endblock extra_js %}
 
