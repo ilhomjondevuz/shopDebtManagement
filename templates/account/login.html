@@ -1,13 +1,116 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Login{% endblock title %}
+{% block title %}Tizimga kirish | ShopDebt{% endblock title %}
 
 {% block content %}
-<h1>Login</h1>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Login</button>
-</form>
+
+<div class="login-container">
+    <div class="login-card">
+
+        <!-- Logo -->
+        <div class="login-header">
+            <div class="login-icon">
+                <i class="bi bi-wallet2"></i>
+            </div>
+
+            <h2>ShopDebt</h2>
+            <p>Hisob-kitob tizimiga xush kelibsiz!</p>
+        </div>
+
+        <!-- Login Form -->
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- General errors -->
+            {% if form.non_field_errors %}
+                <div class="login-error">
+                    <i class="bi bi-exclamation-circle"></i>
+                    {% for error in form.non_field_errors %}
+                        <span>{{ error }}</span>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <!-- Username -->
+            <div class="form-group">
+                <label for="{{ form.username.id_for_label }}">
+                    Foydalanuvchi nomi
+                </label>
+
+                <div class="input-wrapper">
+                    <i class="bi bi-person"></i>
+                    {{ form.username }}
+                </div>
+
+                {% for error in form.username.errors %}
+                    <small class="error-text">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="{{ form.password.id_for_label }}">
+                    Parol
+                </label>
+
+                <div class="input-wrapper password-wrapper">
+                    <i class="bi bi-lock"></i>
+
+                    {{ form.password }}
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        onclick="togglePassword()"
+                        aria-label="Parolni ko'rsatish"
+                    >
+                        <i class="bi bi-eye" id="eyeIcon"></i>
+                    </button>
+                </div>
+
+                {% for error in form.password.errors %}
+                    <small class="error-text">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <!-- Forgot password -->
+            <div class="forgot-password">
+                <a href="{% url 'password_reset' %}">
+                    Parolni unutdingizmi?
+                </a>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="login-btn">
+                <span>Tizimga kirish</span>
+                <i class="bi bi-arrow-right"></i>
+            </button>
+
+        </form>
+
+        <!-- Footer -->
+        <div class="login-footer">
+            <p>© 2026 ShopDebtManagement</p>
+            <span>Barcha huquqlar himoyalangan.</span>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function togglePassword() {
+        const password = document.getElementById('id_password');
+        const icon = document.getElementById('eyeIcon');
+
+        if (password.type === 'password') {
+            password.type = 'text';
+            icon.classList.replace('bi-eye', 'bi-eye-slash');
+        } else {
+            password.type = 'password';
+            icon.classList.replace('bi-eye-slash', 'bi-eye');
+        }
+    }
+</script>
+
 {% endblock content %}
