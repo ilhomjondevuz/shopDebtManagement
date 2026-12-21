@@ -47,3 +47,12 @@
         transform: translateX(0);
     }
 }
+
+.brand-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.brand-link:hover {
+    color: #0d6efd;
+}
