@@ -1,6 +1,8 @@
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.views import PasswordResetView
 from django.shortcuts import redirect, render
+from django.urls import reverse_lazy
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_http_methods
 from django.views.generic import CreateView
@@ -73,3 +75,13 @@ class RegisterView(CreateView):
     def get(self, request, *args, **kwargs):
         form = RegisterForm()
         return render(request, 'account/register.html', {'form': form})
+
+
+class CustomPasswordResetView(PasswordResetView):
+    template_name = 'account/password_reset_form.html'
+
+    email_template_name = 'account/password_reset_email.txt'
+    html_email_template_name = 'account/password_reset_email.html'
+    subject_template_name = 'account/password_reset_subject.txt'
+
+    success_url = reverse_lazy('password_reset_done')
