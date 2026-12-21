@@ -3,3 +3,11 @@ media/
 staticfiles/
 .env
 db.sqlite3
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
