@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     'apps.debtor',
     'apps.payment',
     'apps.shopping',
+    'apps.account',
 ]
 
 MIDDLEWARE = [
