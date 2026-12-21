@@ -3,8 +3,9 @@ from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_http_methods
+from django.views.generic import CreateView
 
-from .forms import LoginForm
+from .forms import LoginForm, RegisterForm
 
 
 @require_http_methods(["GET", "POST"])
@@ -55,3 +56,20 @@ def logoutView(request):
         return redirect(previous_url)
 
     return redirect('home')
+
+class RegisterView(CreateView):
+    http_method_names = ['post', 'get']
+    form_class = RegisterForm
+    template_name = 'account/register.html'
+
+    def post(self, request, *args, **kwargs):
+        form = RegisterForm(request.POST)
+        if form.is_valid():
+            messages.success(request, 'Registration Successful')
+            form.save()
+            return redirect('login')
+        return render(request, 'account/register.html', {'form': form})
+
+    def get(self, request, *args, **kwargs):
+        form = RegisterForm()
+        return render(request, 'account/register.html', {'form': form})
