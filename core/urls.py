@@ -8,6 +8,7 @@ urlpatterns = [
     path('debtors/', include('apps.debtor.urls')),
     path('', include('apps.debt.urls')),
     path('payments/', include('apps.payment.urls')),
+    path('accounts/', include('apps.account.urls')),
 ]
 
 urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
