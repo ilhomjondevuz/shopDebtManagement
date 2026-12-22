@@ -1,13 +1,13 @@
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
-from django.contrib.auth.views import PasswordResetView
+from django.contrib.auth.views import PasswordResetView, PasswordChangeView, PasswordChangeDoneView
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_http_methods
 from django.views.generic import CreateView
 
-from .forms import LoginForm, RegisterForm
+from .forms import LoginForm, RegisterForm, CustomPasswordChangeForm
 
 
 @require_http_methods(["GET", "POST"])
@@ -85,3 +85,13 @@ class CustomPasswordResetView(PasswordResetView):
     subject_template_name = 'account/password_reset_subject.txt'
 
     success_url = reverse_lazy('password_reset_done')
+
+
+class CustomPasswordChangeView(PasswordChangeView):
+    form_class = CustomPasswordChangeForm
+    template_name = 'account/password_change.html'
+    success_url = reverse_lazy('password_change_done')
+
+
+class CustomPasswordChangeDoneView(PasswordChangeDoneView):
+    template_name = 'account/password_change_done.html'
