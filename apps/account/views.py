@@ -67,12 +67,14 @@ class RegisterView(CreateView):
     template_name = 'account/register.html'
 
     def post(self, request, *args, **kwargs):
-        form = RegisterForm(request.POST)
+        form = RegisterForm(request.POST, request.FILES)
+
         if form.is_valid():
-            messages.success(request, 'Registration Successful')
             form.save()
-            return redirect('login')
-        return render(request, 'account/register.html', {'form': form})
+            messages.success(request, "Ro‘yxatdan o‘tish muvaffaqiyatli yakunlandi.")
+            return redirect("login")
+
+        return render(request, self.template_name, {"form": form})
 
     def get(self, request, *args, **kwargs):
         form = RegisterForm()
