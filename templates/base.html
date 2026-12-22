@@ -159,13 +159,26 @@
         .user-avatar {
             width: 38px;
             height: 38px;
+            flex: 0 0 38px;
             border-radius: 50%;
             background: #dbeafe;
             color: var(--primary);
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             font-weight: 700;
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-avatar:hover {
+            box-shadow: 0 0 0 3px var(--primary-light);
         }
 
         .user-name {
@@ -359,9 +372,16 @@
 
             {% if request.user.is_authenticated %}
 
-                <div class="user-avatar">
-                    <i class="bi bi-person"></i>
-                </div>
+                <a href="{% url 'profile' %}"
+                   class="user-avatar"
+                   aria-label="Profil sahifasiga o‘tish"
+                   title="Profil">
+                    {% if request.user.photo %}
+                        <img src="{{ request.user.photo.url }}" alt="{{ request.user.username }} profil rasmi">
+                    {% else %}
+                        <i class="bi bi-person"></i>
+                    {% endif %}
+                </a>
 
                 <div>
                     <p class="user-name">{{ request.user.username }}</p>
