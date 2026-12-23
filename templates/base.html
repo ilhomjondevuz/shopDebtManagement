@@ -304,24 +304,52 @@
 
     <nav class="nav flex-column">
 
-        <a href="#" class="nav-link active">
+        <!-- Dashboard -->
+        <a href="{% url 'home' %}"
+           class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
             <i class="bi bi-grid"></i>
             Dashboard
         </a>
 
-        <a href="#" class="nav-link">
+        <!-- Qarzdorlar -->
+        <a href="{% url 'debtor_list' %}"
+           class="nav-link {% if request.resolver_match.url_name == 'debtor_list' %}active{% endif %}">
             <i class="bi bi-people"></i>
             Qarzdorlar
         </a>
 
-        <a href="{% url 'debts' %}" class="nav-link">
+        <!-- Qarzlar tarixi -->
+        <a href="{% url 'debts' %}"
+           class="nav-link {% if request.resolver_match.url_name == 'debts' %}active{% endif %}">
             <i class="bi bi-journal-text"></i>
             Qarzlar tarixi
         </a>
 
-        <a href="#" class="nav-link">
+        <!-- To'lovlar -->
+        <a href=""
+           class="nav-link {% if request.resolver_match.url_name == 'payment_list' %}active{% endif %}">
             <i class="bi bi-cash-stack"></i>
             To‘lovlar
+        </a>
+
+    </nav>
+
+    <hr>
+
+    <nav class="nav flex-column">
+
+        <!-- Hisobotlar -->
+        <a href=""
+           class="nav-link {% if request.resolver_match.url_name == 'reports' %}active{% endif %}">
+            <i class="bi bi-bar-chart"></i>
+            Hisobotlar
+        </a>
+
+        <!-- Sozlamalar -->`
+        <a href=""
+           class="nav-link {% if request.resolver_match.url_name == 'settings' %}active{% endif %}">
+            <i class="bi bi-gear"></i>
+            Sozlamalar
         </a>
 
     </nav>

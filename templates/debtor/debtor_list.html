@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}Qarzdorlar ro'yxati{% endblock %}
+{% block page_title %}Qarzdorlar ro'yxati{% endblock %}
+
+{% block extra_css %}
+
+\<style>     .debtor-card {         background: #fff;         border: 1px solid #e9edf3;         border-radius: 12px;         padding: 18px;     }      .card-heading {         display: flex;         justify-content: space-between;         align-items: center;         gap: 10px;         margin-bottom: 16px;         font-size: 15px;         font-weight: 700;         color: #263449;     }      .debtor-count {         padding: 5px 9px;         border-radius: 6px;         background: #edf4ff;         color: #2861c5;         font-size: 11px;         font-weight: 600;         white-space: nowrap;     }      .debtor-item {         display: grid;         grid-template-columns: 46px minmax(0, 1fr) auto;         align-items: center;         gap: 12px;         padding: 13px 0;         border-top: 1px solid #f0f2f6;     }      .debtor-photo {         width: 46px;         height: 46px;         border-radius: 10px;         object-fit: cover;         display: grid;         place-items: center;         background: #edf2f7;         color: #64748b;     }      .debtor-info {         min-width: 0;         overflow-wrap: anywhere;     }      .debtor-info strong {         display: block;         color: #263449;         font-size: 13px;         font-weight: 650;         margin-bottom: 4px;     }      .debtor-info a {         display: block;         color: #64748b;         font-size: 12px;         text-decoration: none;     }      .debtor-info a\:hover {         color: #2861c5;     }      .debtor-info span {         display: block;         margin-top: 3px;         color: #8793a5;         font-size: 11px;     }      .debtor-status {         padding: 5px 9px;         border-radius: 6px;         background: #fff0f1;         color: #c03952;         font-size: 11px;         font-weight: 600;         white-space: nowrap;     }      .empty-state {         text-align: center;         padding: 45px 12px;         color: #718096;     }      .empty-state i {         display: block;         font-size: 34px;         margin-bottom: 10px;         color: #aab5c4;     }      .empty-state p {         font-size: 12px;         margin: 0;     }      @media (max-width: 576px) {         .debtor-card {             padding: 14px;         }          .debtor-item {             grid-template-columns: 42px minmax(0, 1fr);             gap: 10px;         }          .debtor-photo {             width: 42px;             height: 42px;         }          .debtor-status {             grid-column: 2;             justify-self: start;         }     } \</style>
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid px-0">
+<section class="debtor-card">
+
+    <h2 class="card-heading">
+        <span>
+            <i class="bi bi-people text-primary me-1"></i>
+            Qarzdorlar ro'yxati
+        </span>
+
+        <span class="debtor-count">
+            {{ debtor_list|length }} ta qarzdor
+        </span>
+    </h2>
+
+    {% for debtor in debtor_list %}
+
+        <div class="debtor-item">
+
+            {% if debtor.photo %}
+                <img
+                    src="{{ debtor.photo.url }}"
+                    alt="{{ debtor.fullname }}"
+                    class="debtor-photo"
+                    loading="lazy"
+                >
+            {% else %}
+                <div class="debtor-photo">
+                    <i class="bi bi-person fs-5"></i>
+                </div>
+            {% endif %}
+
+            <div class="debtor-info">
+
+                <strong>{{ debtor.fullname }}</strong>
+
+                {% if debtor.phone %}
+                    <a href="tel:{{ debtor.phone }}">
+                        <i class="bi bi-telephone me-1"></i>
+                        {{ debtor.phone }}
+                    </a>
+                {% endif %}
+
+                {% if debtor.address %}
+                    <span>
+                        <i class="bi bi-geo-alt me-1"></i>
+                        {{ debtor.address }}
+                    </span>
+                {% endif %}
+
+            </div>
+
+            <span class="debtor-status">
+                <i class="bi bi-exclamation-circle me-1"></i>
+                Qarzdor
+            </span>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-state">
+            <i class="bi bi-people"></i>
+            <p>Hozircha qarzdorlar mavjud emas.</p>
+        </div>
+
+    {% endfor %}
+
+</section>
+
+
+</div>
+{% endblock %}

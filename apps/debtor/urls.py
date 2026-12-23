@@ -1,5 +1,7 @@
 from django.urls import path
 
-urlpatterns = [
+from .views import DebtorListView
 
+urlpatterns = [
+    path('debtors/', DebtorListView.as_view(), name='debtor_list'),
 ]
