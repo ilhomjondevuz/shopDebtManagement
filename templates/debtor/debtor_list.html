@@ -3,6 +3,7 @@
 {% block title %}Qarzdorlar ro'yxati{% endblock %}
 {% block page_title %}Qarzdorlar ro'yxati{% endblock %}
 
+
 {% block extra_css %}
 <style>
     .debtor-card {
@@ -12,6 +13,29 @@
         padding: 18px;
     }
 
+    /* Sarlavha */
+    .card-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 18px;
+        font-size: 15px;
+        font-weight: 700;
+        color: #263449;
+    }
+
+    .debtor-count {
+        padding: 5px 9px;
+        border-radius: 6px;
+        background: #edf4ff;
+        color: #2861c5;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    /* Qidirish */
     .filter-box {
         display: flex;
         gap: 10px;
@@ -30,27 +54,7 @@
         min-height: 40px;
     }
 
-    .card-heading {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 16px;
-        font-size: 15px;
-        font-weight: 700;
-        color: #263449;
-    }
-
-    .debtor-count {
-        padding: 5px 9px;
-        border-radius: 6px;
-        background: #edf4ff;
-        color: #2861c5;
-        font-size: 11px;
-        font-weight: 600;
-        white-space: nowrap;
-    }
-
+    /* Qarzdor */
     .debtor-item {
         display: grid;
         grid-template-columns: 46px minmax(0, 1fr) auto;
@@ -102,6 +106,15 @@
         font-size: 11px;
     }
 
+    /* Amallar */
+    .debtor-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 7px;
+        flex-wrap: wrap;
+    }
+
     .debtor-status {
         padding: 5px 9px;
         border-radius: 6px;
@@ -112,18 +125,13 @@
         white-space: nowrap;
     }
 
-    .debtor-actions {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-    }
-
-    .add-debt-btn {
+    .debtor-actions .btn {
         font-size: 12px;
         white-space: nowrap;
     }
 
-    .debt-form {
+    /* Qarzlar va qarz qo'shish bloklari */
+    .debt-panel {
         background: #f8faff;
         border: 1px solid #e8eef8;
         border-radius: 10px;
@@ -131,6 +139,35 @@
         margin: 0 0 14px 58px;
     }
 
+    .debt-panel-title {
+        color: #263449;
+        font-size: 13px;
+        font-weight: 650;
+        margin-bottom: 14px;
+    }
+
+    .debt-table {
+        font-size: 12px;
+        margin-bottom: 0;
+    }
+
+    .debt-table th {
+        color: #64748b;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .debt-table td {
+        vertical-align: middle;
+    }
+
+    .debt-amount {
+        color: #c03952 !important;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    /* Qarz qo'shish formasi */
     .debt-form label {
         font-size: 12px;
         font-weight: 600;
@@ -142,6 +179,7 @@
         font-size: 13px;
     }
 
+    /* Bo'sh holat */
     .empty-state {
         text-align: center;
         padding: 45px 12px;
@@ -160,15 +198,8 @@
         margin: 0;
     }
 
-    @media (max-width: 576px) {
-        .debtor-card {
-            padding: 14px;
-        }
-
-        .filter-box {
-            flex-direction: column;
-        }
-
+    /* Mobil ekran */
+    @media (max-width: 768px) {
         .debtor-item {
             grid-template-columns: 42px minmax(0, 1fr);
             gap: 10px;
@@ -181,11 +212,29 @@
 
         .debtor-actions {
             grid-column: 2;
-            flex-wrap: wrap;
+            justify-content: flex-start;
         }
 
-        .debt-form {
+        .debt-panel {
             margin-left: 0;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .debtor-card {
+            padding: 14px;
+        }
+
+        .filter-box {
+            flex-direction: column;
+        }
+
+        .filter-box .search-input {
+            width: 100%;
+        }
+
+        .card-heading {
+            font-size: 14px;
         }
     }
 </style>
@@ -226,15 +275,21 @@
 
             <div style="min-width: 160px;">
                 <select name="phone" class="form-select">
-                    <option value="">Barcha qarzdorlar</option>
+
+                    <option value="">
+                        Barcha qarzdorlar
+                    </option>
+
                     <option value="yes"
                         {% if phone_filter == 'yes' %}selected{% endif %}>
                         Telefon mavjud
                     </option>
+
                     <option value="no"
                         {% if phone_filter == 'no' %}selected{% endif %}>
                         Telefon mavjud emas
                     </option>
+
                 </select>
             </div>
 
@@ -243,9 +298,12 @@
                 Qidirish
             </button>
 
-            <a href="{% url 'debtor_list' %}" class="btn btn-light border">
+            <a href="{% url 'debtor_list' %}"
+               class="btn btn-light border">
+
                 <i class="bi bi-arrow-counterclockwise"></i>
                 Tozalash
+
             </a>
 
         </form>
@@ -256,32 +314,41 @@
             {% for message in messages %}
                 <div class="alert alert-{{ message.tags }} alert-dismissible fade show"
                      role="alert">
+
                     {{ message }}
+
                     <button type="button"
                             class="btn-close"
-                            data-bs-dismiss="alert"></button>
+                            data-bs-dismiss="alert">
+                    </button>
+
                 </div>
             {% endfor %}
         {% endif %}
 
 
-        <!-- Qarzdorlar -->
+        <!-- Qarzdorlar ro'yxati -->
         {% for debtor in debtor_list %}
 
+            <!-- Qarzdor ma'lumotlari -->
             <div class="debtor-item">
 
                 <!-- Rasm -->
                 {% if debtor.photo %}
+
                     <img
                         src="{{ debtor.photo.url }}"
                         alt="{{ debtor.fullname }}"
                         class="debtor-photo"
                         loading="lazy"
                     >
+
                 {% else %}
+
                     <div class="debtor-photo">
                         <i class="bi bi-person fs-5"></i>
                     </div>
+
                 {% endif %}
 
 
@@ -304,6 +371,13 @@
                         </span>
                     {% endif %}
 
+                    <!-- Umumiy qarzi -->
+                    <span class="text-danger fw-bold">
+                        <i class="bi bi-wallet2 me-1"></i>
+                        Umumiy qarzi:
+                        {{ debtor.total_debt|floatformat:2 }} so'm
+                    </span>
+
                 </div>
 
 
@@ -315,17 +389,40 @@
                         Qarzdor
                     </span>
 
+
+                    <!-- Qarzlarini ko'rish -->
+                    <button
+                        class="btn btn-sm btn-outline-success"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#debts{{ debtor.pk }}"
+                        aria-expanded="false"
+                        aria-controls="debts{{ debtor.pk }}"
+                    >
+                        <i class="bi bi-eye me-1"></i>
+                        Qarzlarini ko'rish
+
+                        <span class="badge bg-success">
+                            {{ debtor.debts.all|length }}
+                        </span>
+                    </button>
+
+
+                    <!-- Qarz qo'shish -->
                     {% if request.user.is_authenticated and request.user.is_superuser %}
+
                         <button
-                            class="btn btn-sm btn-outline-primary add-debt-btn"
+                            class="btn btn-sm btn-outline-primary"
                             type="button"
                             data-bs-toggle="collapse"
                             data-bs-target="#debtForm{{ debtor.pk }}"
                             aria-expanded="false"
+                            aria-controls="debtForm{{ debtor.pk }}"
                         >
                             <i class="bi bi-plus-circle me-1"></i>
                             Qarz qo'shish
                         </button>
+
                     {% endif %}
 
                 </div>
@@ -333,19 +430,88 @@
             </div>
 
 
-            <!-- Qarz qo'shish formasi -->
+            <!-- QARZLARNI KO'RISH -->
+            <div class="collapse" id="debts{{ debtor.pk }}">
+
+                <div class="debt-panel">
+
+                    <h6 class="debt-panel-title">
+                        <i class="bi bi-clock-history text-success me-1"></i>
+                        {{ debtor.fullname }} — qarzlar tarixi
+                    </h6>
+
+                    {% with debts=debtor.debts.all %}
+
+                        {% if debts %}
+
+                            <div class="table-responsive">
+
+                                <table class="table table-sm table-bordered debt-table">
+
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Izoh</th>
+                                            <th>Summa</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+
+                                        {% for debt in debts %}
+
+                                            <tr>
+                                                <td>
+                                                    {{ forloop.counter }}
+                                                </td>
+
+                                                <td>
+                                                    {{ debt.description|default:"Izoh yo'q" }}
+                                                </td>
+
+                                                <td class="debt-amount">
+                                                    {{ debt.amount|floatformat:2 }} so'm
+                                                </td>
+                                            </tr>
+
+                                        {% endfor %}
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        {% else %}
+
+                            <div class="alert alert-info mb-0">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Ushbu qarzdorda hali qarz mavjud emas.
+                            </div>
+
+                        {% endif %}
+
+                    {% endwith %}
+
+                </div>
+
+            </div>
+
+
+            <!-- QARZ QO'SHISH FORMASI -->
             {% if request.user.is_authenticated and request.user.is_superuser %}
 
                 <div class="collapse" id="debtForm{{ debtor.pk }}">
 
-                    <div class="debt-form">
+                    <div class="debt-panel debt-form">
 
-                        <h6 class="mb-3">
+                        <h6 class="debt-panel-title">
                             <i class="bi bi-plus-circle text-primary me-1"></i>
                             {{ debtor.fullname }} uchun yangi qarz
                         </h6>
 
                         <form method="POST">
+
                             {% csrf_token %}
 
                             <input
@@ -357,25 +523,35 @@
                             <div class="row g-3">
 
                                 <div class="col-md-5">
+
                                     <label class="form-label">
                                         Summa (so'm)
                                     </label>
 
                                     {{ debt_form.amount }}
+
                                 </div>
 
+
                                 <div class="col-md-7">
+
                                     <label class="form-label">
                                         Izoh
                                     </label>
 
                                     {{ debt_form.description }}
+
                                 </div>
 
+
                                 <div class="col-12">
-                                    <button type="submit" class="btn btn-primary btn-sm">
+
+                                    <button type="submit"
+                                            class="btn btn-primary btn-sm">
+
                                         <i class="bi bi-check-circle me-1"></i>
                                         Saqlash
+
                                     </button>
 
                                     <button
@@ -386,9 +562,11 @@
                                     >
                                         Bekor qilish
                                     </button>
+
                                 </div>
 
                             </div>
+
                         </form>
 
                     </div>
@@ -397,11 +575,17 @@
 
             {% endif %}
 
+
         {% empty %}
 
             <div class="empty-state">
+
                 <i class="bi bi-people"></i>
-                <p>Qidiruv bo'yicha qarzdor topilmadi.</p>
+
+                <p>
+                    Qidiruv bo'yicha qarzdor topilmadi.
+                </p>
+
             </div>
 
         {% endfor %}
