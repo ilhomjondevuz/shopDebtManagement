@@ -1,5 +1,7 @@
 from django import forms
 
+from .models import Debtor
+
 
 class DebtorAddDebt(forms.Form):
     amount = forms.DecimalField(
@@ -22,3 +24,8 @@ class DebtorAddDebt(forms.Form):
             'placeholder': 'Qarz haqida izoh...',
         })
     )
+
+class DebtorUpdateForm(forms.ModelForm):
+    class Meta:
+        model = Debtor
+        fields = ['fullname', 'phone', 'address', 'information', 'photo']
