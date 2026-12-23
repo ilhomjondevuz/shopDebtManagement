@@ -1,15 +1,18 @@
 from decimal import Decimal
 
 from django.contrib import messages
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.contrib.messages.views import SuccessMessageMixin
 from django.db.models import Q, Sum, Value
 from django.db.models.fields import DecimalField
 from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404, redirect
-from django.views.generic import ListView
+from django.urls import reverse_lazy
+from django.views.generic import ListView, UpdateView
 
 from .models import Debtor
 from apps.debt.models import Debt
-from .forms import DebtorAddDebt
+from .forms import DebtorAddDebt, DebtorUpdateForm
 
 
 class DebtorListView(ListView):
@@ -120,3 +123,14 @@ class DebtorListView(ListView):
             )
 
         return redirect('debtor_list')
+
+class DebtorUpdateView(LoginRequiredMixin, UserPassesTestMixin,
+                       SuccessMessageMixin, UpdateView):
+    model = Debtor
+    form_class = DebtorUpdateForm
+    template_name = 'debtor/debtor_form.html'
+    success_url = reverse_lazy('debtor_list')
+    success_message = "Ma'lumotlar yangilandi."
+
+    def test_func(self):
+        return self.request.user.is_superuser

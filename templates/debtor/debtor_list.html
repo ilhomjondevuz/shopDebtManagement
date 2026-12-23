@@ -396,8 +396,9 @@
 
                 <!-- Ma'lumotlar -->
                 <div class="debtor-info">
-
-                    <strong>{{ debtor.fullname }}</strong>
+                    <a href="{% url 'debtor_detail' debtor.id %}">
+                        <strong>{{ debtor.fullname }}</strong>
+                    </a>
 
                     {% if debtor.phone %}
                         <a href="tel:{{ debtor.phone }}">
