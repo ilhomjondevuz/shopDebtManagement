@@ -5,26 +5,27 @@
 
 {% block extra_css %}
 
-\<style>     .debt-wrapper {         display: grid;         grid-template-columns: 320px minmax(0, 1fr);         gap: 18px;         align-items: start;     }      .debt-card {         background: #fff;         border: 1px solid #e9edf3;         border-radius: 12px;         padding: 18px;         box-shadow: 0 2px 8px rgba(20, 40, 80, .025);     }      .card-heading {         display: flex;         align-items: center;         gap: 9px;         font-size: 15px;         font-weight: 700;         color: #263449;         margin-bottom: 17px;     }      .heading-icon {         width: 32px;         height: 32px;         display: flex;         align-items: center;         justify-content: center;         border-radius: 8px;         background: #edf4ff;         color: #2861c5;         font-size: 16px;     }      /\* FORM \*/      .debt-form .form-label {         font-size: 12px;         font-weight: 600;         color: #64748b;         margin-bottom: 5px;     }      .debt-form .form-control {         min-height: 38px;         padding: 8px 10px;         font-size: 13px;         border: 1px solid #e0e6ef;         border-radius: 7px;         background: #fafbfd;     }      .debt-form textarea.form-control {         min-height: 65px;         resize: vertical;     }      .debt-form .form-control\:focus {         background: #fff;         border-color: #4c7fe0;         box-shadow: 0 0 0 3px rgba(76, 127, 224, .09);     }      .form-field {         margin-bottom: 12px;     }      .add-debt-btn {         width: 100%;         height: 39px;         border: none;         border-radius: 7px;         background: #2861c5;         color: #fff;         font-size: 13px;         font-weight: 600;         transition: .2s;     }      .add-debt-btn\:hover {         background: #1d4fa9;     }      /\* LIST \*/      .debt-list-header {         display: flex;         align-items: center;         justify-content: space-between;         margin-bottom: 8px;     }      .debt-count {         padding: 5px 10px;         border-radius: 6px;         background: #edf4ff;         color: #2861c5;         font-size: 11px;         font-weight: 700;     }      .debt-item {         display: flex;         align-items: center;         gap: 12px;         padding: 13px 5px;         border-bottom: 1px solid #f0f2f6;         transition: .2s;     }      .debt-item\:last-child {         border-bottom: none;     }      .debt-item\:hover {         background: #fafcff;     }      .debtor-photo {         width: 42px;         height: 42px;         flex-shrink: 0;         border-radius: 10px;         object-fit: cover;         background: #edf2f7;     }      .debtor-avatar {         display: flex;         align-items: center;         justify-content: center;         color: #8292aa;         font-size: 19px;     }      .debtor-info {         flex: 1;         min-width: 0;     }      .debtor-info strong {         display: block;         font-size: 13px;         font-weight: 650;         color: #263449;         margin-bottom: 3px;     }      .debtor-info small {         display: block;         font-size: 11px;         color: #8793a5;         overflow-wrap: anywhere;     }      .debt-amount {         text-align: right;         white-space: nowrap;     }      .debt-amount strong {         display: block;         color: #c03952;         font-size: 13px;         font-weight: 700;     }      .debt-amount small {         color: #9aa5b5;         font-size: 10px;     }      /\* EMPTY \*/      .empty-state {         text-align: center;         padding: 45px 15px;         color: #9aa5b5;     }      .empty-state i {         display: block;         font-size: 35px;         margin-bottom: 10px;     }      .empty-state h6 {         color: #536176;         font-size: 13px;         font-weight: 600;     }      .empty-state p {         font-size: 12px;     }      .errorlist {         list-style: none;         padding: 0;         margin: 4px 0 0;         color: #dc3545;         font-size: 11px;     }      @media(max-width: 1050px) {         .debt-wrapper {             grid-template-columns: 1fr;         }     }      @media(max-width: 576px) {         .debt-card {             padding: 14px;         }          .debt-item {             gap: 9px;         }          .debt-amount strong {             font-size: 11px;         }     } \</style>
+\<style>     .debt-wrapper {         display: grid;         grid-template-columns: 320px minmax(0, 1fr);         gap: 18px;         align-items: start;     }      .debt-card {         background: #fff;         border: 1px solid #e9edf3;         border-radius: 12px;         padding: 18px;     }      .card-heading {         display: flex;         justify-content: space-between;         align-items: center;         gap: 8px;         margin: 0 0 16px;         font-size: 15px;         font-weight: 700;         color: #263449;     }      .form-field {         margin-bottom: 12px;     }      .form-field label {         display: block;         margin-bottom: 4px;         font-size: 12px;         font-weight: 600;         color: #64748b;     }      .debt-form input,     .debt-form textarea,     .debt-form select {         width: 100%;         min-height: 38px;         padding: 8px 10px;         font: inherit;         font-size: 13px;         border: 1px solid #d8e0eb;         border-radius: 7px;         background: #fafbfd;     }      .debt-form textarea {         height: 65px;         resize: vertical;     }      .debt-form input\:focus,     .debt-form textarea\:focus,     .debt-form select\:focus {         outline: none;         border-color: #4c7fe0;         box-shadow: 0 0 0 3px rgba(76, 127, 224, .09);         background: #fff;     }      .add-debt-btn {         width: 100%;         min-height: 40px;         border: 0;         border-radius: 7px;         background: #2861c5;         color: #fff;         font-size: 13px;         font-weight: 600;         transition: .2s;     }      .add-debt-btn\:hover {         background: #1d4fa9;     }      .debt-count {         padding: 5px 9px;         border-radius: 6px;         background: #edf4ff;         font-size: 11px;         font-weight: 600;         color: #2861c5;         white-space: nowrap;     }      .debt-item {         display: grid;         grid-template-columns: 42px minmax(0, 1fr) auto;         gap: 12px;         align-items: center;         padding: 13px 0;         border-top: 1px solid #f0f2f6;     }      .debtor-photo {         width: 42px;         height: 42px;         border-radius: 10px;         object-fit: cover;         display: grid;         place-items: center;         background: #edf2f7;         color: #64748b;     }      .debtor-info {         min-width: 0;         font-size: 13px;         overflow-wrap: anywhere;     }      .debtor-info strong,     .debtor-info a,     .debtor-info span {         display: block;     }      .debtor-info strong {         color: #263449;         font-weight: 650;         margin-bottom: 3px;     }      .debtor-info a {         color: #64748b;         font-size: 12px;         text-decoration: none;     }      .debtor-info a\:hover {         color: #2861c5;     }      .debtor-info span {         color: #8793a5;         font-size: 11px;     }      .debt-amount {         font-weight: 700;         color: #c03952;         font-size: 13px;         white-space: nowrap;     }      .empty-state {         text-align: center;         padding: 40px 12px;         color: #718096;     }      .empty-state i {         display: block;         font-size: 32px;         margin-bottom: 10px;         color: #aab5c4;     }      .empty-state p {         font-size: 12px;         margin: 0;     }      .errorlist {         list-style: none;         padding: 0;         margin: 4px 0 0;         color: #c62f41;         font-size: 12px;     }      @media (max-width: 1050px) {         .debt-wrapper {             grid-template-columns: minmax(0, 1fr);         }     }      @media (max-width: 576px) {         .debt-card {             padding: 14px;         }          .debt-form input,         .debt-form textarea {             font-size: 16px;         }          .debt-item {             grid-template-columns: 42px minmax(0, 1fr);             row-gap: 4px;         }          .debt-amount {             grid-column: 2;         }     } \</style>
 
 {% endblock %}
 
 {% block content %}
 
-\<div class="container-fluid px-0">
+<div class="container-fluid px-0">
 
-```
 <div class="debt-wrapper">
 
-    <!-- YANGI QARZ -->
+    <!-- YANGI QARZ: FAQAT SUPERUSER -->
+    {% if request.user.is_authenticated and request.user.is_superuser %}
+
     <section class="debt-card">
 
-        <div class="card-heading">
-            <span class="heading-icon">
-                <i class="bi bi-plus-lg"></i>
+        <h2 class="card-heading">
+            <span>
+                <i class="bi bi-plus-circle text-primary me-1"></i>
+                Yangi qarz qo'shish
             </span>
-            Yangi qarz qo'shish
-        </div>
+        </h2>
 
         <form method="post"
               enctype="multipart/form-data"
@@ -38,27 +39,8 @@
 
                 <div class="form-field">
 
-                    <label for="{{ field.id_for_label }}"
-                           class="form-label">
-
-                        {% if field.name == "fullname" %}
-                            F.I.Sh.
-                        {% elif field.name == "phone" %}
-                            Telefon raqami
-                        {% elif field.name == "address" %}
-                            Manzil
-                        {% elif field.name == "information" %}
-                            Qarzdor haqida
-                        {% elif field.name == "photo" %}
-                            Rasm
-                        {% elif field.name == "amount" %}
-                            Qarz summasi (so'm)
-                        {% elif field.name == "description" %}
-                            Izoh
-                        {% else %}
-                            {{ field.label }}
-                        {% endif %}
-
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
                     </label>
 
                     {{ field }}
@@ -66,9 +48,9 @@
                     {{ field.errors }}
 
                     {% if field.help_text %}
-                        <div class="form-text small">
+                        <small class="text-muted">
                             {{ field.help_text }}
-                        </div>
+                        </small>
                     {% endif %}
 
                 </div>
@@ -76,7 +58,7 @@
             {% endfor %}
 
             <button type="submit" class="add-debt-btn">
-                <i class="bi bi-plus-circle me-1"></i>
+                <i class="bi bi-plus-lg me-1"></i>
                 Qarzni saqlash
             </button>
 
@@ -84,25 +66,24 @@
 
     </section>
 
+    {% endif %}
+
 
     <!-- QARZLAR RO'YXATI -->
     <section class="debt-card">
 
-        <div class="debt-list-header">
+        <h2 class="card-heading">
 
-            <div class="card-heading mb-0">
-                <span class="heading-icon">
-                    <i class="bi bi-journal-text"></i>
-                </span>
+            <span>
+                <i class="bi bi-journal-text text-primary me-1"></i>
                 Qarzlar ro'yxati
-            </div>
+            </span>
 
             <span class="debt-count">
                 {{ debts|length }} ta qarz
             </span>
 
-        </div>
-
+        </h2>
 
         {% for debt in debts %}
 
@@ -112,16 +93,16 @@
 
                     <img src="{{ debt.debtor.photo.url }}"
                          alt="{{ debt.debtor.fullname }}"
-                         class="debtor-photo">
+                         class="debtor-photo"
+                         loading="lazy">
 
                 {% else %}
 
-                    <div class="debtor-photo debtor-avatar">
-                        <i class="bi bi-person"></i>
+                    <div class="debtor-photo">
+                        <i class="bi bi-person fs-5"></i>
                     </div>
 
                 {% endif %}
-
 
                 <div class="debtor-info">
 
@@ -129,26 +110,21 @@
                         {{ debt.debtor.fullname }}
                     </strong>
 
-                    <small>
-                        <i class="bi bi-telephone me-1"></i>
-                        {{ debt.debtor.phone }}
-                    </small>
+                    {% if debt.debtor.phone %}
+                        <a href="tel:{{ debt.debtor.phone }}">
+                            <i class="bi bi-telephone me-1"></i>
+                            {{ debt.debtor.phone }}
+                        </a>
+                    {% endif %}
 
-                    <small>
+                    <span>
                         {{ debt.description|default:"Izoh mavjud emas" }}
-                    </small>
+                    </span>
 
                 </div>
 
-
                 <div class="debt-amount">
-
-                    <strong>
-                        {{ debt.amount|floatformat:0 }} so'm
-                    </strong>
-
-                    <small>Qarz summasi</small>
-
+                    {{ debt.amount|floatformat:"-2g" }} so'm
                 </div>
 
             </div>
@@ -159,10 +135,9 @@
 
                 <i class="bi bi-journal-x"></i>
 
-                <h6>Hozircha qarzlar mavjud emas</h6>
-
-                <p class="mb-0">
-                    Yangi qarz qo'shish uchun formadan foydalaning.
+                <p>
+                    Hozircha qarz yo'q.
+                    Forma orqali birinchisini qo'shing.
                 </p>
 
             </div>
@@ -172,8 +147,7 @@
     </section>
 
 </div>
-```
 
-\</div>
+</div>
 
 {% endblock %}
