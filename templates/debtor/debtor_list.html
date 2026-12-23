@@ -4,82 +4,410 @@
 {% block page_title %}Qarzdorlar ro'yxati{% endblock %}
 
 {% block extra_css %}
+<style>
+    .debtor-card {
+        background: #fff;
+        border: 1px solid #e9edf3;
+        border-radius: 12px;
+        padding: 18px;
+    }
 
-\<style>     .debtor-card {         background: #fff;         border: 1px solid #e9edf3;         border-radius: 12px;         padding: 18px;     }      .card-heading {         display: flex;         justify-content: space-between;         align-items: center;         gap: 10px;         margin-bottom: 16px;         font-size: 15px;         font-weight: 700;         color: #263449;     }      .debtor-count {         padding: 5px 9px;         border-radius: 6px;         background: #edf4ff;         color: #2861c5;         font-size: 11px;         font-weight: 600;         white-space: nowrap;     }      .debtor-item {         display: grid;         grid-template-columns: 46px minmax(0, 1fr) auto;         align-items: center;         gap: 12px;         padding: 13px 0;         border-top: 1px solid #f0f2f6;     }      .debtor-photo {         width: 46px;         height: 46px;         border-radius: 10px;         object-fit: cover;         display: grid;         place-items: center;         background: #edf2f7;         color: #64748b;     }      .debtor-info {         min-width: 0;         overflow-wrap: anywhere;     }      .debtor-info strong {         display: block;         color: #263449;         font-size: 13px;         font-weight: 650;         margin-bottom: 4px;     }      .debtor-info a {         display: block;         color: #64748b;         font-size: 12px;         text-decoration: none;     }      .debtor-info a\:hover {         color: #2861c5;     }      .debtor-info span {         display: block;         margin-top: 3px;         color: #8793a5;         font-size: 11px;     }      .debtor-status {         padding: 5px 9px;         border-radius: 6px;         background: #fff0f1;         color: #c03952;         font-size: 11px;         font-weight: 600;         white-space: nowrap;     }      .empty-state {         text-align: center;         padding: 45px 12px;         color: #718096;     }      .empty-state i {         display: block;         font-size: 34px;         margin-bottom: 10px;         color: #aab5c4;     }      .empty-state p {         font-size: 12px;         margin: 0;     }      @media (max-width: 576px) {         .debtor-card {             padding: 14px;         }          .debtor-item {             grid-template-columns: 42px minmax(0, 1fr);             gap: 10px;         }          .debtor-photo {             width: 42px;             height: 42px;         }          .debtor-status {             grid-column: 2;             justify-self: start;         }     } \</style>
+    .filter-box {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 18px;
+        flex-wrap: wrap;
+    }
 
+    .filter-box .search-input {
+        flex: 1;
+        min-width: 180px;
+    }
+
+    .filter-box .form-control,
+    .filter-box .form-select {
+        font-size: 13px;
+        min-height: 40px;
+    }
+
+    .card-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        font-weight: 700;
+        color: #263449;
+    }
+
+    .debtor-count {
+        padding: 5px 9px;
+        border-radius: 6px;
+        background: #edf4ff;
+        color: #2861c5;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .debtor-item {
+        display: grid;
+        grid-template-columns: 46px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 0;
+        border-top: 1px solid #f0f2f6;
+    }
+
+    .debtor-photo {
+        width: 46px;
+        height: 46px;
+        border-radius: 10px;
+        object-fit: cover;
+        display: grid;
+        place-items: center;
+        background: #edf2f7;
+        color: #64748b;
+    }
+
+    .debtor-info {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .debtor-info strong {
+        display: block;
+        color: #263449;
+        font-size: 13px;
+        font-weight: 650;
+        margin-bottom: 4px;
+    }
+
+    .debtor-info a {
+        display: block;
+        color: #64748b;
+        font-size: 12px;
+        text-decoration: none;
+    }
+
+    .debtor-info a:hover {
+        color: #2861c5;
+    }
+
+    .debtor-info span {
+        display: block;
+        margin-top: 3px;
+        color: #8793a5;
+        font-size: 11px;
+    }
+
+    .debtor-status {
+        padding: 5px 9px;
+        border-radius: 6px;
+        background: #fff0f1;
+        color: #c03952;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .debtor-actions {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    .add-debt-btn {
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .debt-form {
+        background: #f8faff;
+        border: 1px solid #e8eef8;
+        border-radius: 10px;
+        padding: 15px;
+        margin: 0 0 14px 58px;
+    }
+
+    .debt-form label {
+        font-size: 12px;
+        font-weight: 600;
+        color: #475569;
+        margin-bottom: 5px;
+    }
+
+    .debt-form .form-control {
+        font-size: 13px;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 45px 12px;
+        color: #718096;
+    }
+
+    .empty-state i {
+        display: block;
+        font-size: 34px;
+        margin-bottom: 10px;
+        color: #aab5c4;
+    }
+
+    .empty-state p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    @media (max-width: 576px) {
+        .debtor-card {
+            padding: 14px;
+        }
+
+        .filter-box {
+            flex-direction: column;
+        }
+
+        .debtor-item {
+            grid-template-columns: 42px minmax(0, 1fr);
+            gap: 10px;
+        }
+
+        .debtor-photo {
+            width: 42px;
+            height: 42px;
+        }
+
+        .debtor-actions {
+            grid-column: 2;
+            flex-wrap: wrap;
+        }
+
+        .debt-form {
+            margin-left: 0;
+        }
+    }
+</style>
 {% endblock %}
+
 
 {% block content %}
 
 <div class="container-fluid px-0">
-<section class="debtor-card">
 
-    <h2 class="card-heading">
-        <span>
-            <i class="bi bi-people text-primary me-1"></i>
-            Qarzdorlar ro'yxati
-        </span>
+    <section class="debtor-card">
 
-        <span class="debtor-count">
-            {{ debtor_list|length }} ta qarzdor
-        </span>
-    </h2>
+        <!-- Sarlavha -->
+        <h2 class="card-heading">
+            <span>
+                <i class="bi bi-people text-primary me-1"></i>
+                Qarzdorlar ro'yxati
+            </span>
 
-    {% for debtor in debtor_list %}
+            <span class="debtor-count">
+                {{ debtor_list|length }} ta qarzdor
+            </span>
+        </h2>
 
-        <div class="debtor-item">
 
-            {% if debtor.photo %}
-                <img
-                    src="{{ debtor.photo.url }}"
-                    alt="{{ debtor.fullname }}"
-                    class="debtor-photo"
-                    loading="lazy"
+        <!-- Qidirish va filter -->
+        <form method="GET" class="filter-box">
+
+            <div class="search-input">
+                <input
+                    type="text"
+                    name="q"
+                    class="form-control"
+                    placeholder="Ism, telefon yoki manzil..."
+                    value="{{ search_query }}"
                 >
-            {% else %}
-                <div class="debtor-photo">
-                    <i class="bi bi-person fs-5"></i>
+            </div>
+
+            <div style="min-width: 160px;">
+                <select name="phone" class="form-select">
+                    <option value="">Barcha qarzdorlar</option>
+                    <option value="yes"
+                        {% if phone_filter == 'yes' %}selected{% endif %}>
+                        Telefon mavjud
+                    </option>
+                    <option value="no"
+                        {% if phone_filter == 'no' %}selected{% endif %}>
+                        Telefon mavjud emas
+                    </option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-search me-1"></i>
+                Qidirish
+            </button>
+
+            <a href="{% url 'debtor_list' %}" class="btn btn-light border">
+                <i class="bi bi-arrow-counterclockwise"></i>
+                Tozalash
+            </a>
+
+        </form>
+
+
+        <!-- Xabarlar -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show"
+                     role="alert">
+                    {{ message }}
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"></button>
                 </div>
-            {% endif %}
+            {% endfor %}
+        {% endif %}
 
-            <div class="debtor-info">
 
-                <strong>{{ debtor.fullname }}</strong>
+        <!-- Qarzdorlar -->
+        {% for debtor in debtor_list %}
 
-                {% if debtor.phone %}
-                    <a href="tel:{{ debtor.phone }}">
-                        <i class="bi bi-telephone me-1"></i>
-                        {{ debtor.phone }}
-                    </a>
+            <div class="debtor-item">
+
+                <!-- Rasm -->
+                {% if debtor.photo %}
+                    <img
+                        src="{{ debtor.photo.url }}"
+                        alt="{{ debtor.fullname }}"
+                        class="debtor-photo"
+                        loading="lazy"
+                    >
+                {% else %}
+                    <div class="debtor-photo">
+                        <i class="bi bi-person fs-5"></i>
+                    </div>
                 {% endif %}
 
-                {% if debtor.address %}
-                    <span>
-                        <i class="bi bi-geo-alt me-1"></i>
-                        {{ debtor.address }}
+
+                <!-- Ma'lumotlar -->
+                <div class="debtor-info">
+
+                    <strong>{{ debtor.fullname }}</strong>
+
+                    {% if debtor.phone %}
+                        <a href="tel:{{ debtor.phone }}">
+                            <i class="bi bi-telephone me-1"></i>
+                            {{ debtor.phone }}
+                        </a>
+                    {% endif %}
+
+                    {% if debtor.address %}
+                        <span>
+                            <i class="bi bi-geo-alt me-1"></i>
+                            {{ debtor.address }}
+                        </span>
+                    {% endif %}
+
+                </div>
+
+
+                <!-- Amallar -->
+                <div class="debtor-actions">
+
+                    <span class="debtor-status">
+                        <i class="bi bi-exclamation-circle me-1"></i>
+                        Qarzdor
                     </span>
-                {% endif %}
+
+                    {% if request.user.is_authenticated and request.user.is_superuser %}
+                        <button
+                            class="btn btn-sm btn-outline-primary add-debt-btn"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#debtForm{{ debtor.pk }}"
+                            aria-expanded="false"
+                        >
+                            <i class="bi bi-plus-circle me-1"></i>
+                            Qarz qo'shish
+                        </button>
+                    {% endif %}
+
+                </div>
 
             </div>
 
-            <span class="debtor-status">
-                <i class="bi bi-exclamation-circle me-1"></i>
-                Qarzdor
-            </span>
 
-        </div>
+            <!-- Qarz qo'shish formasi -->
+            {% if request.user.is_authenticated and request.user.is_superuser %}
 
-    {% empty %}
+                <div class="collapse" id="debtForm{{ debtor.pk }}">
 
-        <div class="empty-state">
-            <i class="bi bi-people"></i>
-            <p>Hozircha qarzdorlar mavjud emas.</p>
-        </div>
+                    <div class="debt-form">
 
-    {% endfor %}
+                        <h6 class="mb-3">
+                            <i class="bi bi-plus-circle text-primary me-1"></i>
+                            {{ debtor.fullname }} uchun yangi qarz
+                        </h6>
 
-</section>
+                        <form method="POST">
+                            {% csrf_token %}
 
+                            <input
+                                type="hidden"
+                                name="debtor_id"
+                                value="{{ debtor.pk }}"
+                            >
+
+                            <div class="row g-3">
+
+                                <div class="col-md-5">
+                                    <label class="form-label">
+                                        Summa (so'm)
+                                    </label>
+
+                                    {{ debt_form.amount }}
+                                </div>
+
+                                <div class="col-md-7">
+                                    <label class="form-label">
+                                        Izoh
+                                    </label>
+
+                                    {{ debt_form.description }}
+                                </div>
+
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary btn-sm">
+                                        <i class="bi bi-check-circle me-1"></i>
+                                        Saqlash
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        class="btn btn-light btn-sm border"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#debtForm{{ debtor.pk }}"
+                                    >
+                                        Bekor qilish
+                                    </button>
+                                </div>
+
+                            </div>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        {% empty %}
+
+            <div class="empty-state">
+                <i class="bi bi-people"></i>
+                <p>Qidiruv bo'yicha qarzdor topilmadi.</p>
+            </div>
+
+        {% endfor %}
+
+    </section>
 
 </div>
+
 {% endblock %}
