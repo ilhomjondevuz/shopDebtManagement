@@ -1,7 +1,9 @@
 from decimal import Decimal
 
 from django.contrib import messages
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.db.models import Q, Sum, Value
+from django.db.models.fields import DecimalField
+from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404, redirect
 from django.views.generic import ListView
 
@@ -23,40 +25,69 @@ class DebtorListView(ListView):
 
         if search:
             queryset = queryset.filter(
-                fullname__icontains=search
-            ) | queryset.filter(
-                phone__icontains=search
-            ) | queryset.filter(
-                address__icontains=search
+                Q(fullname__icontains=search) |
+                Q(phone__icontains=search) |
+                Q(address__icontains=search)
             )
 
         # Telefon bo'yicha filter
         phone_filter = self.request.GET.get('phone', '')
 
         if phone_filter == 'yes':
-            queryset = queryset.exclude(phone__isnull=True).exclude(phone='')
-
+            queryset = queryset.exclude(
+                Q(phone__isnull=True) | Q(phone='')
+            )
         elif phone_filter == 'no':
-            queryset = queryset.filter(phone__isnull=True) | queryset.filter(phone='')
+            queryset = queryset.filter(
+                Q(phone__isnull=True) | Q(phone='')
+            )
 
-        return queryset.distinct().order_by('fullname')
+        # Umumiy qarzni hisoblash
+        queryset = queryset.annotate(
+            total_debt=Coalesce(
+                Sum('debts__amount'),
+                Value(
+                    Decimal('0.00'),
+                    output_field=DecimalField(
+                        max_digits=14,
+                        decimal_places=2
+                    )
+                ),
+                output_field=DecimalField(
+                    max_digits=14,
+                    decimal_places=2
+                )
+            )
+        ).prefetch_related('debts')
+
+        return queryset.order_by('fullname')
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+
         context['debt_form'] = DebtorAddDebt()
         context['search_query'] = self.request.GET.get('q', '')
         context['phone_filter'] = self.request.GET.get('phone', '')
+
         return context
 
     def post(self, request, *args, **kwargs):
 
-        # Faqat superuser qarz qo'sha oladi
+        # Faqat login qilgan superuser qarz qo'sha oladi
         if not request.user.is_authenticated or not request.user.is_superuser:
-            messages.error(request, "Sizda qarz qo'shish huquqi mavjud emas.")
+            messages.error(
+                request,
+                "Sizda qarz qo'shish huquqi mavjud emas."
+            )
             return redirect('debtor_list')
 
         debtor_id = request.POST.get('debtor_id')
-        debtor = get_object_or_404(Debtor, pk=debtor_id)
+
+        debtor = get_object_or_404(
+            Debtor,
+            pk=debtor_id,
+            isDebtor=True
+        )
 
         form = DebtorAddDebt(request.POST)
 
@@ -81,7 +112,11 @@ class DebtorListView(ListView):
                 request,
                 f"{debtor.fullname} uchun qarz muvaffaqiyatli qo'shildi."
             )
+
         else:
-            messages.error(request, "Kiritilgan ma'lumotlarni tekshiring.")
+            messages.error(
+                request,
+                "Kiritilgan ma'lumotlarni tekshiring."
+            )
 
         return redirect('debtor_list')
