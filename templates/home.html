@@ -1,12 +1,179 @@
 {% extends 'base.html' %}
 
-{% block title %}Dashboard | Qarz Daftari{% endblock title %}
+{% block title %}Qarzlar ro'yxati{% endblock %}
+{% block page_title %}Qarzlar ro'yxati{% endblock %}
 
-{% block page_title %}Dashboard{% endblock page_title %}
+{% block extra_css %}
+
+\<style>     .debt-wrapper {         display: grid;         grid-template-columns: 320px minmax(0, 1fr);         gap: 18px;         align-items: start;     }      .debt-card {         background: #fff;         border: 1px solid #e9edf3;         border-radius: 12px;         padding: 18px;         box-shadow: 0 2px 8px rgba(20, 40, 80, .025);     }      .card-heading {         display: flex;         align-items: center;         gap: 9px;         font-size: 15px;         font-weight: 700;         color: #263449;         margin-bottom: 17px;     }      .heading-icon {         width: 32px;         height: 32px;         display: flex;         align-items: center;         justify-content: center;         border-radius: 8px;         background: #edf4ff;         color: #2861c5;         font-size: 16px;     }      /\* FORM \*/      .debt-form .form-label {         font-size: 12px;         font-weight: 600;         color: #64748b;         margin-bottom: 5px;     }      .debt-form .form-control {         min-height: 38px;         padding: 8px 10px;         font-size: 13px;         border: 1px solid #e0e6ef;         border-radius: 7px;         background: #fafbfd;     }      .debt-form textarea.form-control {         min-height: 65px;         resize: vertical;     }      .debt-form .form-control\:focus {         background: #fff;         border-color: #4c7fe0;         box-shadow: 0 0 0 3px rgba(76, 127, 224, .09);     }      .form-field {         margin-bottom: 12px;     }      .add-debt-btn {         width: 100%;         height: 39px;         border: none;         border-radius: 7px;         background: #2861c5;         color: #fff;         font-size: 13px;         font-weight: 600;         transition: .2s;     }      .add-debt-btn\:hover {         background: #1d4fa9;     }      /\* LIST \*/      .debt-list-header {         display: flex;         align-items: center;         justify-content: space-between;         margin-bottom: 8px;     }      .debt-count {         padding: 5px 10px;         border-radius: 6px;         background: #edf4ff;         color: #2861c5;         font-size: 11px;         font-weight: 700;     }      .debt-item {         display: flex;         align-items: center;         gap: 12px;         padding: 13px 5px;         border-bottom: 1px solid #f0f2f6;         transition: .2s;     }      .debt-item\:last-child {         border-bottom: none;     }      .debt-item\:hover {         background: #fafcff;     }      .debtor-photo {         width: 42px;         height: 42px;         flex-shrink: 0;         border-radius: 10px;         object-fit: cover;         background: #edf2f7;     }      .debtor-avatar {         display: flex;         align-items: center;         justify-content: center;         color: #8292aa;         font-size: 19px;     }      .debtor-info {         flex: 1;         min-width: 0;     }      .debtor-info strong {         display: block;         font-size: 13px;         font-weight: 650;         color: #263449;         margin-bottom: 3px;     }      .debtor-info small {         display: block;         font-size: 11px;         color: #8793a5;         overflow-wrap: anywhere;     }      .debt-amount {         text-align: right;         white-space: nowrap;     }      .debt-amount strong {         display: block;         color: #c03952;         font-size: 13px;         font-weight: 700;     }      .debt-amount small {         color: #9aa5b5;         font-size: 10px;     }      /\* EMPTY \*/      .empty-state {         text-align: center;         padding: 45px 15px;         color: #9aa5b5;     }      .empty-state i {         display: block;         font-size: 35px;         margin-bottom: 10px;     }      .empty-state h6 {         color: #536176;         font-size: 13px;         font-weight: 600;     }      .empty-state p {         font-size: 12px;     }      .errorlist {         list-style: none;         padding: 0;         margin: 4px 0 0;         color: #dc3545;         font-size: 11px;     }      @media(max-width: 1050px) {         .debt-wrapper {             grid-template-columns: 1fr;         }     }      @media(max-width: 576px) {         .debt-card {             padding: 14px;         }          .debt-item {             gap: 9px;         }          .debt-amount strong {             font-size: 11px;         }     } \</style>
+
+{% endblock %}
 
 {% block content %}
 
-<h4>Assalomu alaykum!</h4>
-<p class="text-muted">Do‘koningiz moliyaviy holati bilan tanishing.</p>
+\<div class="container-fluid px-0">
 
-{% endblock content %}
+```
+<div class="debt-wrapper">
+
+    <!-- YANGI QARZ -->
+    <section class="debt-card">
+
+        <div class="card-heading">
+            <span class="heading-icon">
+                <i class="bi bi-plus-lg"></i>
+            </span>
+            Yangi qarz qo'shish
+        </div>
+
+        <form method="post"
+              enctype="multipart/form-data"
+              class="debt-form">
+
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            {% for field in form %}
+
+                <div class="form-field">
+
+                    <label for="{{ field.id_for_label }}"
+                           class="form-label">
+
+                        {% if field.name == "fullname" %}
+                            F.I.Sh.
+                        {% elif field.name == "phone" %}
+                            Telefon raqami
+                        {% elif field.name == "address" %}
+                            Manzil
+                        {% elif field.name == "information" %}
+                            Qarzdor haqida
+                        {% elif field.name == "photo" %}
+                            Rasm
+                        {% elif field.name == "amount" %}
+                            Qarz summasi (so'm)
+                        {% elif field.name == "description" %}
+                            Izoh
+                        {% else %}
+                            {{ field.label }}
+                        {% endif %}
+
+                    </label>
+
+                    {{ field }}
+
+                    {{ field.errors }}
+
+                    {% if field.help_text %}
+                        <div class="form-text small">
+                            {{ field.help_text }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="add-debt-btn">
+                <i class="bi bi-plus-circle me-1"></i>
+                Qarzni saqlash
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- QARZLAR RO'YXATI -->
+    <section class="debt-card">
+
+        <div class="debt-list-header">
+
+            <div class="card-heading mb-0">
+                <span class="heading-icon">
+                    <i class="bi bi-journal-text"></i>
+                </span>
+                Qarzlar ro'yxati
+            </div>
+
+            <span class="debt-count">
+                {{ debts|length }} ta qarz
+            </span>
+
+        </div>
+
+
+        {% for debt in debts %}
+
+            <div class="debt-item">
+
+                {% if debt.debtor.photo %}
+
+                    <img src="{{ debt.debtor.photo.url }}"
+                         alt="{{ debt.debtor.fullname }}"
+                         class="debtor-photo">
+
+                {% else %}
+
+                    <div class="debtor-photo debtor-avatar">
+                        <i class="bi bi-person"></i>
+                    </div>
+
+                {% endif %}
+
+
+                <div class="debtor-info">
+
+                    <strong>
+                        {{ debt.debtor.fullname }}
+                    </strong>
+
+                    <small>
+                        <i class="bi bi-telephone me-1"></i>
+                        {{ debt.debtor.phone }}
+                    </small>
+
+                    <small>
+                        {{ debt.description|default:"Izoh mavjud emas" }}
+                    </small>
+
+                </div>
+
+
+                <div class="debt-amount">
+
+                    <strong>
+                        {{ debt.amount|floatformat:0 }} so'm
+                    </strong>
+
+                    <small>Qarz summasi</small>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-state">
+
+                <i class="bi bi-journal-x"></i>
+
+                <h6>Hozircha qarzlar mavjud emas</h6>
+
+                <p class="mb-0">
+                    Yangi qarz qo'shish uchun formadan foydalaning.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</div>
+```
+
+\</div>
+
+{% endblock %}
