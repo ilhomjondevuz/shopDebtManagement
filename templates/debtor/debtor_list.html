@@ -198,11 +198,12 @@
         margin: 0;
     }
 
-    /* Mobil ekran */
+    /* Planshet va mobil ekran */
     @media (max-width: 768px) {
         .debtor-item {
             grid-template-columns: 42px minmax(0, 1fr);
             gap: 10px;
+            align-items: start;
         }
 
         .debtor-photo {
@@ -210,34 +211,75 @@
             height: 42px;
         }
 
+        .debtor-info {
+            min-width: 0;
+            width: 100%;
+        }
+
         .debtor-actions {
-            grid-column: 2;
+            grid-column: 1 / -1;
+            display: flex;
+            width: 100%;
             justify-content: flex-start;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-left: 0;
+        }
+
+        .debtor-actions .btn {
+            flex: 1 1 auto;
+            min-height: 38px;
+            white-space: normal;
         }
 
         .debt-panel {
             margin-left: 0;
+            padding: 12px;
         }
     }
 
+    /* Kichik telefonlar */
     @media (max-width: 576px) {
         .debtor-card {
-            padding: 14px;
+            padding: 12px;
         }
 
         .filter-box {
             flex-direction: column;
+            width: 100%;
         }
 
-        .filter-box .search-input {
+        .filter-box > div,
+        .filter-box button,
+        .filter-box a {
             width: 100%;
         }
 
         .card-heading {
             font-size: 14px;
+            flex-wrap: wrap;
+        }
+
+        .debtor-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            width: 100%;
+        }
+
+        .debtor-actions .btn {
+            width: 100%;
+            min-height: 40px;
+        }
+
+        .debt-status {
+            width: fit-content;
+        }
+
+        .debt-panel {
+            padding: 10px;
         }
     }
-</style>
+    </style>
 {% endblock %}
 
 
