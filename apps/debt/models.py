@@ -8,6 +8,7 @@ class Debt(models.Model):
     amount = models.DecimalField(max_digits=12, decimal_places=2, verbose_name='Qarzi')
     description = models.TextField(verbose_name='Izoh', blank=True, null=True)
     createdAt = models.DateTimeField(auto_now_add=True, verbose_name='Qarz yozilgan vaqt')
+    isActive = models.BooleanField(default=True, verbose_name='Aktivligi')
 
     def __str__(self):
         return f"{self.debtor.fullname}: {self.amount}"

@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Qarzlar ro'yxati{% endblock %}
+{% block page_title %}Qarzlar ro'yxati{% endblock %}
+
+{% block extra_css %}
+
+\<style>     .debt-card {         background: #fff;         border: 1px solid #e9edf3;         border-radius: 12px;         padding: 18px;         min-width: 0;     }      .card-heading {         display: flex;         justify-content: space-between;         align-items: center;         gap: 8px;         margin: 0 0 16px;         font-size: 15px;         font-weight: 700;         color: #263449;     }      .debt-count {         padding: 5px 9px;         border-radius: 6px;         background: #edf4ff;         font-size: 11px;         font-weight: 600;         color: #2861c5;         white-space: nowrap;     }      .debt-item {         display: grid;         grid-template-columns: 42px minmax(0, 1fr) auto;         gap: 12px;         align-items: center;         padding: 13px 0;         border-top: 1px solid #f0f2f6;         transition: background .2s;     }      .debt-item\:hover {         background: #fafcff;     }      .debtor-photo {         width: 42px;         height: 42px;         border-radius: 10px;         object-fit: cover;         display: grid;         place-items: center;         background: #edf2f7;         color: #64748b;     }      .debtor-info {         min-width: 0;         font-size: 13px;         overflow-wrap: anywhere;     }      .debtor-info strong,     .debtor-info a,     .debtor-info span {         display: block;     }      .debtor-info strong {         color: #263449;         font-weight: 650;         margin-bottom: 3px;     }      .debtor-info a {         color: #64748b;         font-size: 12px;         text-decoration: none;     }      .debtor-info a\:hover {         color: #2861c5;     }      .debtor-info span {         color: #8793a5;         font-size: 11px;     }      .debt-amount {         font-weight: 700;         color: #c03952;         font-size: 13px;         white-space: nowrap;         text-align: right;     }      .empty-state {         text-align: center;         padding: 45px 12px;         color: #718096;     }      .empty-state i {         display: block;         font-size: 34px;         margin-bottom: 10px;         color: #aab5c4;     }      .empty-state p {         font-size: 12px;         margin: 0;     }      @media (max-width: 576px) {         .debt-card {             padding: 14px;         }          .debt-item {             grid-template-columns: 42px minmax(0, 1fr);             row-gap: 5px;         }          .debt-amount {             grid-column: 2;             text-align: left;         }     } \</style>
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid px-0">
+<section class="debt-card">
+
+    <h2 class="card-heading">
+        <span>
+            <i class="bi bi-journal-text text-primary me-1"></i>
+            Qarzlar ro'yxati
+        </span>
+
+        <span class="debt-count">
+            {{ debts|length }} ta qarz
+        </span>
+    </h2>
+
+    {% for debt in debts %}
+
+        <div class="debt-item">
+
+            {% if debt.debtor.photo %}
+                <img
+                    src="{{ debt.debtor.photo.url }}"
+                    alt="{{ debt.debtor.fullname }}"
+                    class="debtor-photo"
+                    loading="lazy"
+                >
+            {% else %}
+                <div class="debtor-photo">
+                    <i class="bi bi-person fs-5"></i>
+                </div>
+            {% endif %}
+
+            <div class="debtor-info">
+
+                <strong>{{ debt.debtor.fullname }}</strong>
+
+                {% if debt.debtor.phone %}
+                    <a href="tel:{{ debt.debtor.phone }}">
+                        <i class="bi bi-telephone me-1"></i>
+                        {{ debt.debtor.phone }}
+                    </a>
+                {% endif %}
+
+                <span>
+                    {{ debt.description|default:"Izoh mavjud emas" }}
+                </span>
+
+            </div>
+
+            <div class="debt-amount">
+                {{ debt.amount|floatformat:"-2g" }} so'm
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-state">
+            <i class="bi bi-journal-x"></i>
+            <p>Hozircha qarzlar mavjud emas.</p>
+        </div>
+
+    {% endfor %}
+
+</section>
+</div>
+{% endblock %}

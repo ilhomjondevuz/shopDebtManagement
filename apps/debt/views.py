@@ -1,5 +1,5 @@
 from django.shortcuts import redirect, render
-from django.views import View
+from django.views import View, generic
 
 from apps.debtor.models import Debtor
 from .forms import DebtForm
@@ -40,3 +40,11 @@ class DebtDashboardView(View):
                 return redirect(request.path)  # muvaffaqiyatli
 
         return self.render_page(form)  # xato bor
+
+class DebtListView(generic.ListView):
+    model = Debt
+    template_name = 'debt/debt_list.html'
+    context_object_name = 'debts'
+
+    def get_queryset(self):
+        return Debt.objects.filter(isActive=True)
