@@ -4,7 +4,8 @@ from django.db import models
 class Debtor(models.Model):
     fullname = models.CharField(
         max_length=150,
-        verbose_name="F.I.SH"
+        verbose_name="F.I.SH",
+        unique=True,
     )
     phone = models.CharField(
         max_length=20,
