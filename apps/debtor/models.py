@@ -36,6 +36,7 @@ class Debtor(models.Model):
         auto_now=True,
         verbose_name="Oxirgi o'zgarish vaqti"
     )
+    isDebtor = models.BooleanField(default=True)
 
     def __str__(self):
         return self.fullname
