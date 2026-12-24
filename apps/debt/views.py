@@ -10,7 +10,7 @@ class DebtDashboardView(View):
     template_name = 'home.html'
 
     def render_page(self, form):
-        context = {'debts': Debt.objects.all(), 'form': form}
+        context = {'debts': Debt.objects.all()[:10], 'form': form}
         return render(self.request, self.template_name, context)
 
     def get(self, request):
