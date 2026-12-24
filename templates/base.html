@@ -340,12 +340,13 @@
 
     <nav class="nav flex-column">
 
-        <a href="#" class="nav-link">
+        <a href="{% url 'reports' %}"
+            class="nav-link {% if request.resolver_match.url_name == 'reports' %}active{% endif %}">
             <i class="bi bi-bar-chart"></i>
             Hisobotlar
         </a>
 
-        <a href="#" class="nav-link">
+        <a href="{% url 'settings' %}" class="nav-link {% if request.resolver_match.url_name == 'settings' %}active{% endif %}">
             <i class="bi bi-gear"></i>
             Sozlamalar
         </a>

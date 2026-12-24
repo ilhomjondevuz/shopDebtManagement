@@ -1,0 +1,433 @@
+{% extends 'base.html' %}
+
+{% block title %}Hisobotlar{% endblock %}
+{% block page_title %}Hisobotlar{% endblock %}
+
+{% block extra_css %}
+<style>
+    .reports-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .report-section-title {
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 16px;
+        color: var(--bs-body-color);
+    }
+
+    .report-card {
+        height: 100%;
+        padding: 20px;
+        border: 1px solid var(--bs-border-color);
+        border-radius: 14px;
+        background: var(--bs-body-bg);
+    }
+
+    .report-card .report-icon {
+        width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        font-size: 20px;
+        margin-bottom: 14px;
+    }
+
+    .report-card .report-label {
+        font-size: 13px;
+        color: var(--bs-secondary-color);
+        margin-bottom: 8px;
+    }
+
+    .report-card .report-value {
+        font-size: clamp(18px, 2vw, 23px);
+        font-weight: 700;
+        overflow-wrap: anywhere;
+        margin: 0;
+    }
+
+    .icon-blue {
+        background: #e8f1ff;
+        color: #2563eb;
+    }
+
+    .icon-green {
+        background: #e7f8ee;
+        color: #16a34a;
+    }
+
+    .icon-red {
+        background: #feecec;
+        color: #dc3545;
+    }
+
+    .icon-purple {
+        background: #f1eaff;
+        color: #7c3aed;
+    }
+
+    .report-panel {
+        border: 1px solid var(--bs-border-color);
+        border-radius: 14px;
+        background: var(--bs-body-bg);
+        overflow: hidden;
+    }
+
+    .report-panel-header {
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--bs-border-color);
+    }
+
+    .report-panel-body {
+        padding: 20px;
+    }
+
+    .report-date {
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .report-amount {
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .report-table {
+        margin-bottom: 0;
+    }
+
+    .report-table th {
+        font-size: 12px;
+        color: var(--bs-secondary-color);
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .report-table td {
+        font-size: 13px;
+        vertical-align: middle;
+    }
+
+    .report-summary {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    .report-summary-item {
+        flex: 1;
+        min-width: 150px;
+        padding: 14px;
+        border-radius: 10px;
+        background: var(--bs-tertiary-bg);
+    }
+
+    .report-summary-item span {
+        display: block;
+        color: var(--bs-secondary-color);
+        font-size: 12px;
+        margin-bottom: 6px;
+    }
+
+    .report-summary-item strong {
+        font-size: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 576px) {
+        .report-card {
+            padding: 15px;
+        }
+
+        .report-panel-header,
+        .report-panel-body {
+            padding: 14px;
+        }
+
+        .report-card .report-value {
+            font-size: 18px;
+        }
+
+        .report-summary-item {
+            min-width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="reports-wrapper">
+
+    <!-- UMUMIY HISOBOT -->
+    <section>
+        <h5 class="report-section-title">
+            <i class="bi bi-bar-chart-line me-2"></i>
+            Umumiy hisobot
+        </h5>
+
+        <div class="row g-3">
+
+            <div class="col-6 col-xl-3">
+                <div class="report-card">
+                    <div class="report-icon icon-blue">
+                        <i class="bi bi-wallet2"></i>
+                    </div>
+                    <div class="report-label">Jami berilgan qarz</div>
+                    <h4 class="report-value">
+                        {{ total_debt|floatformat:"-2g" }}
+                    </h4>
+                    <small class="text-secondary">so'm</small>
+                </div>
+            </div>
+
+            <div class="col-6 col-xl-3">
+                <div class="report-card">
+                    <div class="report-icon icon-green">
+                        <i class="bi bi-cash-stack"></i>
+                    </div>
+                    <div class="report-label">Jami to'lovlar</div>
+                    <h4 class="report-value">
+                        {{ total_payment|floatformat:"-2g" }}
+                    </h4>
+                    <small class="text-secondary">so'm</small>
+                </div>
+            </div>
+
+            <div class="col-6 col-xl-3">
+                <div class="report-card">
+                    <div class="report-icon icon-red">
+                        <i class="bi bi-exclamation-circle"></i>
+                    </div>
+                    <div class="report-label">Qolgan qarz</div>
+                    <h4 class="report-value">
+                        {{ remaining_debt|floatformat:"-2g" }}
+                    </h4>
+                    <small class="text-secondary">so'm</small>
+                </div>
+            </div>
+
+            <div class="col-6 col-xl-3">
+                <div class="report-card">
+                    <div class="report-icon icon-purple">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <div class="report-label">Qarzdorlar soni</div>
+                    <h4 class="report-value">
+                        {{ debtor_count }}
+                    </h4>
+                    <small class="text-secondary">nafar</small>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- BUGUNGI HISOBOT -->
+    <section>
+        <h5 class="report-section-title">
+            <i class="bi bi-calendar-day me-2"></i>
+            Bugungi hisobot
+        </h5>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <div class="report-card">
+                    <div class="report-icon icon-blue">
+                        <i class="bi bi-plus-circle"></i>
+                    </div>
+                    <div class="report-label">Bugun berilgan qarz</div>
+                    <h4 class="report-value">
+                        {{ today_debt|floatformat:"-2g" }} so'm
+                    </h4>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="report-card">
+                    <div class="report-icon icon-green">
+                        <i class="bi bi-arrow-down-circle"></i>
+                    </div>
+                    <div class="report-label">Bugun qaytarilgan to'lov</div>
+                    <h4 class="report-value">
+                        {{ today_payment|floatformat:"-2g" }} so'm
+                    </h4>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- OYLIK HISOBOT -->
+    <section>
+        <h5 class="report-section-title">
+            <i class="bi bi-calendar-month me-2"></i>
+            Joriy oy hisoboti
+        </h5>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <div class="report-card">
+                    <div class="report-icon icon-blue">
+                        <i class="bi bi-cart-plus"></i>
+                    </div>
+                    <div class="report-label">Joriy oyda berilgan qarz</div>
+                    <h4 class="report-value">
+                        {{ monthly_debt|floatformat:"-2g" }} so'm
+                    </h4>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="report-card">
+                    <div class="report-icon icon-green">
+                        <i class="bi bi-cash-coin"></i>
+                    </div>
+                    <div class="report-label">Joriy oyda qaytarilgan to'lov</div>
+                    <h4 class="report-value">
+                        {{ monthly_payment|floatformat:"-2g" }} so'm
+                    </h4>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- HAFTALIK HISOBOT -->
+    <section>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h5 class="report-section-title mb-0">
+                <i class="bi bi-calendar-week me-2"></i>
+                Oxirgi 7 kunlik hisobot
+            </h5>
+
+            <span class="badge bg-primary-subtle text-primary px-3 py-2">
+                {{ start_date|date:"d.m.Y" }}
+                —
+                {{ end_date|date:"d.m.Y" }}
+            </span>
+        </div>
+
+        <!-- Haftalik jami -->
+        <div class="row g-3 mb-3">
+
+            <div class="col-12 col-md-4">
+                <div class="report-card">
+                    <div class="report-label">7 kunlik berilgan qarz</div>
+                    <h4 class="report-value text-primary">
+                        {{ weekly_debt|floatformat:"-2g" }} so'm
+                    </h4>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="report-card">
+                    <div class="report-label">7 kunlik to'lov</div>
+                    <h4 class="report-value text-success">
+                        {{ weekly_payment|floatformat:"-2g" }} so'm
+                    </h4>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="report-card">
+                    <div class="report-label">7 kunlik sof farq</div>
+                    <h4 class="report-value text-danger">
+                        {{ weekly_remaining|floatformat:"-2g" }} so'm
+                    </h4>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Kunlik jadval -->
+        <div class="report-panel">
+
+            <div class="report-panel-header">
+                <h6 class="mb-1 fw-bold">Kunlar bo'yicha batafsil</h6>
+                <small class="text-secondary">
+                    Har bir kun uchun qarz va to'lovlar
+                </small>
+            </div>
+
+            <div class="report-panel-body">
+
+                <div class="table-responsive">
+                    <table class="table table-hover report-table">
+
+                        <thead>
+                            <tr>
+                                <th>Sana</th>
+                                <th>Berilgan qarz</th>
+                                <th>To'lov</th>
+                                <th>Farq</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for item in weekly_reports %}
+                            <tr>
+                                <td class="report-date">
+                                    {{ item.date|date:"d.m.Y" }}
+                                </td>
+
+                                <td class="report-amount text-primary">
+                                    {{ item.debt|floatformat:"-2g" }} so'm
+                                </td>
+
+                                <td class="report-amount text-success">
+                                    {{ item.payment|floatformat:"-2g" }} so'm
+                                </td>
+
+                                <td class="report-amount">
+                                    {{ item.remaining|floatformat:"-2g" }} so'm
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center py-4">
+                                    Ma'lumot mavjud emas
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+
+                        <tfoot>
+                            <tr class="fw-bold">
+                                <td>Jami</td>
+                                <td class="text-primary">
+                                    {{ weekly_debt|floatformat:"-2g" }} so'm
+                                </td>
+                                <td class="text-success">
+                                    {{ weekly_payment|floatformat:"-2g" }} so'm
+                                </td>
+                                <td>
+                                    {{ weekly_remaining|floatformat:"-2g" }} so'm
+                                </td>
+                            </tr>
+                        </tfoot>
+
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
