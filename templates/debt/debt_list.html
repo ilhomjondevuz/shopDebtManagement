@@ -56,6 +56,12 @@
                     {{ debt.description|default:"Izoh mavjud emas" }}
                 </span>
 
+                <span>
+                    <i class="bi bi-calendar3 me-1"></i>
+                    Qarz olingan:
+                    {{ debt.createdAt|date:"d.m.Y H:i" }}
+                </span>
+
             </div>
 
             <div class="debt-amount">
