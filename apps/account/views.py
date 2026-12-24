@@ -104,7 +104,7 @@ class CustomPasswordChangeDoneView(PasswordChangeDoneView):
 class ProfileView(LoginRequiredMixin, UpdateView):
     model = User
     form_class = ProfileChangeForm
-    template_name = "accounts/profile.html"
+    template_name = "account/profile.html"
     success_url = reverse_lazy("profile")
 
     def get_object(self, queryset=None):
