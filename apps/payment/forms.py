@@ -1,0 +1,22 @@
+from django import forms
+
+
+class PaymentForm(forms.Form):
+    amount = forms.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        widget=forms.NumberInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Qarz summasi',
+            'step': '0.01',
+            'min': '0',
+        })
+    )
+    description = forms.CharField(
+        required=False,
+        widget=forms.Textarea(attrs={
+            'class': 'form-control',
+            'rows': 2,
+            'placeholder': 'Qarz haqida izoh...',
+        })
+    )
