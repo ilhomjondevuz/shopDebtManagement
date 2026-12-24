@@ -98,10 +98,10 @@ class DebtorListView(ListView):
             amount = form.cleaned_data['amount']
             description = form.cleaned_data['description']
 
-            if amount is None and not description.strip():
+            if amount is None:
                 messages.warning(
                     request,
-                    "Summa yoki izohdan kamida bittasini kiriting."
+                    "Summa'ni kiriting."
                 )
                 return redirect('debtor_list')
 

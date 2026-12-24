@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from django.db import models
 
 
@@ -40,6 +42,24 @@ class Debtor(models.Model):
 
     def __str__(self):
         return self.fullname
+
+    def totalPaymentsAmount(self):
+        total = Decimal('0')
+
+        for payment in self.payments.all():
+            total += payment.amount
+
+        return total
+
+    def totalDebtAmount(self):
+        total = Decimal('0')
+
+        for debt in self.debts.all():
+            total += debt.amount
+
+        total -= self.totalPaymentsAmount()
+
+        return total
 
     class Meta:
         db_table = 'debtors'

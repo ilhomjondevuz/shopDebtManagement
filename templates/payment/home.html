@@ -1,0 +1,359 @@
+{% extends 'base.html' %}
+
+{% block title %}To'lovlar{% endblock %}
+{% block page_title %}To'lovlar{% endblock %}
+
+{% block extra_css %}
+<style>
+    .payment-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .payment-card {
+        background: var(--bs-body-bg, #fff);
+        border: 1px solid #e9edf3;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, .03);
+    }
+
+    .payment-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+
+    .payment-header h5 {
+        margin: 0;
+        font-weight: 700;
+    }
+
+    .search-box {
+        position: relative;
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .search-box i {
+        position: absolute;
+        left: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #8793a5;
+    }
+
+    .search-box input {
+        width: 100%;
+        padding: 11px 12px 11px 38px;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        outline: none;
+    }
+
+    .search-box input:focus,
+    .payment-input:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, .1);
+    }
+
+    .debtor-payment-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .debtor-payment-item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(220px, 340px);
+        align-items: center;
+        gap: 20px;
+        padding: 15px;
+        border: 1px solid #edf0f5;
+        border-radius: 12px;
+        transition: .2s;
+    }
+
+    .debtor-payment-item:hover {
+        border-color: #c7d2fe;
+        background: #fafbff;
+    }
+
+    .debtor-info strong {
+        display: block;
+        font-size: 14px;
+        color: #263247;
+    }
+
+    .debtor-info span {
+        display: block;
+        margin-top: 4px;
+        color: #8793a5;
+        font-size: 12px;
+    }
+
+    .payment-form {
+        display: flex;
+        gap: 8px;
+    }
+
+    .payment-input {
+        min-width: 0;
+        width: 100%;
+        padding: 9px 11px;
+        border: 1px solid #e2e8f0;
+        border-radius: 9px;
+        outline: none;
+    }
+
+    .payment-btn {
+        flex-shrink: 0;
+        border: none;
+        border-radius: 9px;
+        padding: 9px 14px;
+        background: #4f46e5;
+        color: white;
+        font-size: 13px;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+    .payment-btn:hover {
+        background: #4338ca;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 35px 15px;
+        color: #8793a5;
+    }
+
+    .empty-state i {
+        display: block;
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    @media (max-width: 650px) {
+        .payment-card {
+            padding: 14px;
+        }
+
+        .payment-header {
+            align-items: stretch;
+        }
+
+        .search-box {
+            max-width: 100%;
+        }
+
+        .debtor-payment-item {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 12px;
+        }
+
+        .payment-form {
+            width: 100%;
+        }
+
+        .payment-btn {
+            padding: 9px 11px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+<div class="container-fluid px-0">
+    <section class="payment-wrapper">
+
+        <div class="payment-card">
+
+            <div class="payment-header">
+                <div>
+                    <h5>
+                        <i class="bi bi-wallet2 me-2 text-primary"></i>
+                        To'lov qabul qilish
+                    </h5>
+                    <small class="text-muted">
+                        Qarzdorni tanlang va to'lov summasini kiriting
+                    </small>
+                </div>
+
+                <div class="search-box">
+                    <i class="bi bi-search"></i>
+                    <input
+                        type="text"
+                        id="debtorSearch"
+                        placeholder="Ism yoki telefon orqali qidirish..."
+                        autocomplete="off"
+                    >
+                </div>
+            </div>
+
+            <div class="debtor-payment-list" id="debtorList">
+
+                {% for debtor in debtors %}
+                <div class="debtor-payment-item"
+                     data-search="{{ debtor.fullname|lower }} {{ debtor.phone|default:'' }}">
+
+                    <div class="debtor-info">
+                        <strong>
+                            <i class="bi bi-person-circle me-1 text-primary"></i>
+                            {{ debtor.fullname }}
+                        </strong>
+
+                        {% if debtor.phone %}
+                        <span>
+                            <i class="bi bi-telephone me-1"></i>
+                            {{ debtor.phone }}
+                        </span>
+                        {% endif %}
+                        <span class="remaining-debt">
+                            <i class="bi bi-wallet2 me-1"></i>
+                            Qolgan qarzi:
+                            <strong>
+                                {{ debtor.totalDebtAmount|floatformat:"-2g" }} so'm
+                            </strong>
+                        </span>
+                    </div>
+
+                    <form method="POST"
+                          action="{% url 'payment_home' %}"
+                          class="payment-form">
+
+                        {% csrf_token %}
+
+                        <input
+                            type="hidden"
+                            name="debtor_id"
+                            value="{{ debtor.id }}"
+                        >
+
+                        <input
+                            type="number"
+                            name="amount"
+                            class="payment-input"
+                            placeholder="Summa (so'm)"
+                            min="1"
+                            step="0.01"
+                            required
+                        >
+
+                        <input
+                            type="text"
+                            name="description"
+                            class="payment-input description-input"
+                            placeholder="To'lov izohi (ixtiyoriy)"
+                        >
+
+                        <button type="submit" class="payment-btn">
+                            <i class="bi bi-plus-lg me-1"></i>
+                            To'lash
+                        </button>
+                    </form>
+
+                </div>
+                {% empty %}
+                <div class="empty-state">
+                    <i class="bi bi-people"></i>
+                    <p class="mb-0">Hozircha qarzdorlar mavjud emas.</p>
+                </div>
+                {% endfor %}
+
+                <div class="empty-state d-none" id="noSearchResults">
+                    <i class="bi bi-search"></i>
+                    <p class="mb-0">Qidiruv bo'yicha qarzdor topilmadi.</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Oxirgi to'lovlar -->
+        <div class="payment-card">
+            <div class="payment-header">
+                <h5>
+                    <i class="bi bi-clock-history me-2 text-success"></i>
+                    Oxirgi to'lovlar
+                </h5>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr class="text-muted small">
+                            <th>Qarzdor</th>
+                            <th>Summa</th>
+                            <th>Sana</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for payment in payments %}
+                        <tr>
+                            <td>
+                                <strong>{{ payment.debtor.fullname }}</strong>
+                                {% if payment.description %}
+                                <div class="text-muted small">
+                                    {{ payment.description }}
+                                </div>
+                                {% endif %}
+                            </td>
+
+                            <td class="text-success fw-bold text-nowrap">
+                                +{{ payment.amount|floatformat:"-2g" }} so'm
+                            </td>
+
+                            <td class="text-muted small text-nowrap">
+                                {{ payment.createdAt|date:"d.m.Y H:i" }}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3" class="text-center text-muted py-4">
+                                Hozircha to'lovlar mavjud emas.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const searchInput = document.getElementById('debtorSearch');
+        const debtorItems = document.querySelectorAll('.debtor-payment-item');
+        const noResults = document.getElementById('noSearchResults');
+
+        searchInput.addEventListener('input', function () {
+            const query = this.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            debtorItems.forEach(function (item) {
+                const searchText = item.dataset.search.toLowerCase();
+                const isVisible = searchText.includes(query);
+
+                item.classList.toggle('d-none', !isVisible);
+
+                if (isVisible) {
+                    visibleCount++;
+                }
+            });
+
+            noResults.classList.toggle(
+                'd-none',
+                visibleCount > 0 || debtorItems.length === 0
+            );
+        });
+    });
+</script>
+{% endblock %}
