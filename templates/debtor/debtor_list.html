@@ -413,6 +413,12 @@
                         </span>
                     {% endif %}
 
+                    <!-- Ro'yxatga qo'shilgan sana -->
+                    <span>
+                        <i class="bi bi-calendar3 me-1"></i>
+                        {{ debtor.createdAt|date:"d.m.Y H:i" }}
+                    </span>
+
                     <!-- Umumiy qarzi -->
                     <span class="text-danger fw-bold">
                         <i class="bi bi-wallet2 me-1"></i>
@@ -513,6 +519,11 @@
 
                                                 <td class="debt-amount">
                                                     {{ debt.amount|floatformat:2 }} so'm
+                                                </td>
+
+                                                <td class="text-nowrap">
+                                                    <i class="bi bi-calendar3 me-1 text-secondary"></i>
+                                                    {{ debt.createdAt|date:"d.m.Y H:i" }}
                                                 </td>
                                             </tr>
 
