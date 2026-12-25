@@ -3,13 +3,14 @@ from decimal import Decimal
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib.messages.views import SuccessMessageMixin
-from django.db.models import Q, Sum, Value
+from django.db.models import Q, Sum, Value, OuterRef, Subquery
 from django.db.models.fields import DecimalField
 from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
 from django.views.generic import ListView, UpdateView
 
+from apps.payment.models import Payment
 from .models import Debtor
 from apps.debt.models import Debt
 from .forms import DebtorAddDebt, DebtorUpdateForm
@@ -46,22 +47,26 @@ class DebtorListView(ListView):
             )
 
         # Umumiy qarzni hisoblash
+        payment_subquery = Payment.objects.filter(
+            debtor=OuterRef('pk')
+        ).values('debtor').annotate(
+            total_paid=Sum('amount')
+        ).values('total_paid')
+
         queryset = queryset.annotate(
             total_debt=Coalesce(
                 Sum('debts__amount'),
-                Value(
-                    Decimal('0.00'),
-                    output_field=DecimalField(
-                        max_digits=14,
-                        decimal_places=2
-                    )
+                Value(Decimal('0.00')),
+                output_field=DecimalField(max_digits=14, decimal_places=2)
+            ) - Coalesce(
+                Subquery(
+                    payment_subquery,
+                    output_field=DecimalField(max_digits=14, decimal_places=2)
                 ),
-                output_field=DecimalField(
-                    max_digits=14,
-                    decimal_places=2
-                )
+                Value(Decimal('0.00')),
+                output_field=DecimalField(max_digits=14, decimal_places=2)
             )
-        ).prefetch_related('debts')
+        ).prefetch_related('debts', 'payments')
 
         return queryset.order_by('fullname')
 
