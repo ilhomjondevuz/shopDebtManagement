@@ -1,14 +1,19 @@
 from datetime import timedelta
 from decimal import Decimal
 
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required, user_passes_test
 from django.db.models import Sum
 from django.db.models.functions import TruncDate
+from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.generic import TemplateView
 
 from apps.debtor.models import Debtor
 from apps.debt.models import Debt
 from apps.payment.models import Payment
+from .forms import ShopSettingsForm
+from .models import ShoppingConfig
 
 
 class ReportsView(TemplateView):
@@ -170,5 +175,25 @@ class ReportsView(TemplateView):
 
         return context
 
-class SettingsView(TemplateView):
-    template_name = 'shopping/reports.html'
+
+@login_required
+@user_passes_test(lambda user: user.is_superuser)
+def settings_view(request):
+    settings = ShoppingConfig.load()
+
+    if request.method == 'POST':
+        form = ShopSettingsForm(request.POST, instance=settings)
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Sozlamalar muvaffaqiyatli saqlandi.")
+            return redirect('settings')
+    else:
+        form = ShopSettingsForm(instance=settings)
+
+    context = {
+        'form': form,
+        'settings': settings,
+    }
+
+    return render(request, 'shopping/settings.html', context)

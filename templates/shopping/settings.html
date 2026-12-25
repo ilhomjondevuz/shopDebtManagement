@@ -1,0 +1,238 @@
+{% extends 'base.html' %}
+
+{% block title %}Sozlamalar{% endblock %}
+{% block page_title %}Do'kon sozlamalari{% endblock %}
+
+{% block extra_css %}
+<style>
+    .settings-wrapper {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .settings-card {
+        background: var(--bs-body-bg, #fff);
+        border: 1px solid var(--bs-border-color, #dee2e6);
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .settings-header {
+        padding: 22px 24px;
+        border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+    }
+
+    .settings-body {
+        padding: 24px;
+    }
+
+    .settings-section-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 18px;
+    }
+
+    .form-label {
+        font-weight: 500;
+        margin-bottom: 7px;
+    }
+
+    .form-control {
+        min-height: 44px;
+        border-radius: 9px;
+    }
+
+    textarea.form-control {
+        min-height: 100px;
+    }
+
+    .settings-footer {
+        padding: 18px 24px;
+        border-top: 1px solid var(--bs-border-color, #dee2e6);
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .decimal-option {
+        background: var(--bs-tertiary-bg, #f8f9fa);
+        border: 1px solid var(--bs-border-color, #dee2e6);
+        padding: 15px;
+        border-radius: 10px;
+    }
+
+    @media (max-width: 576px) {
+        .settings-body {
+            padding: 16px;
+        }
+
+        .settings-header {
+            padding: 18px 16px;
+        }
+
+        .settings-footer {
+            padding: 16px;
+            flex-direction: column;
+        }
+
+        .settings-footer button {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="settings-wrapper">
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show"
+                 role="alert">
+                {{ message }}
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"
+                        aria-label="Yopish"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="settings-card">
+
+            <div class="settings-header">
+                <h5 class="mb-1">
+                    <i class="bi bi-shop me-2"></i>
+                    Do'kon ma'lumotlari
+                </h5>
+
+                <p class="text-muted mb-0 small">
+                    Do'koningiz haqidagi asosiy ma'lumotlarni boshqaring.
+                </p>
+            </div>
+
+            <div class="settings-body">
+
+                <h6 class="settings-section-title">
+                    <i class="bi bi-info-circle me-2"></i>
+                    Asosiy ma'lumotlar
+                </h6>
+
+                <div class="mb-3">
+                    <label for="{{ form.name.id_for_label }}"
+                           class="form-label">
+                        Do'kon nomi
+                    </label>
+
+                    {{ form.name }}
+
+                    {% for error in form.name.errors %}
+                        <div class="text-danger small mt-1">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.owner_name.id_for_label }}"
+                           class="form-label">
+                        Mas'ul shaxs
+                    </label>
+
+                    {{ form.owner_name }}
+
+                    {% for error in form.owner_name.errors %}
+                        <div class="text-danger small mt-1">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.phone.id_for_label }}"
+                           class="form-label">
+                        Telefon raqami
+                    </label>
+
+                    {{ form.phone }}
+
+                    {% for error in form.phone.errors %}
+                        <div class="text-danger small mt-1">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.address.id_for_label }}"
+                           class="form-label">
+                        Manzil
+                    </label>
+
+                    {{ form.address }}
+
+                    {% for error in form.address.errors %}
+                        <div class="text-danger small mt-1">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <hr class="my-4">
+
+                <h6 class="settings-section-title">
+                    <i class="bi bi-receipt me-2"></i>
+                    Chek va ko'rinish sozlamalari
+                </h6>
+
+                <div class="mb-3">
+                    <label for="{{ form.footer_note.id_for_label }}"
+                           class="form-label">
+                        Qo'shimcha izoh
+                    </label>
+
+                    {{ form.footer_note }}
+
+                    <div class="form-text">
+                        Chek yoki hisobotlarning pastki qismida ko'rsatish
+                        uchun izoh.
+                    </div>
+
+                    {% for error in form.footer_note.errors %}
+                        <div class="text-danger small mt-1">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="decimal-option">
+                    <div class="form-check form-switch">
+                        {{ form.show_decimal }}
+
+                        <label class="form-check-label fw-medium"
+                               for="{{ form.show_decimal.id_for_label }}">
+                            Summalarda tiyinlarni ko'rsatish
+                        </label>
+                    </div>
+
+                    <div class="form-text mt-2">
+                        Yoqilgan bo'lsa: 12500.50 so'm.
+                        O'chirilgan bo'lsa: 12500 so'm.
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="settings-footer">
+                <button type="reset" class="btn btn-light border">
+                    <i class="bi bi-arrow-counterclockwise me-1"></i>
+                    Bekor qilish
+                </button>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-lg me-1"></i>
+                    Sozlamalarni saqlash
+                </button>
+            </div>
+
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}
